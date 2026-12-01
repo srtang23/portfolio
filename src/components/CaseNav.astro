@@ -5,7 +5,7 @@ interface Props {
     sections: { id: string; label: string }[]
     back?: string
 }
-const { sections, back = "/work" } = Astro.props
+const { sections, back = "/#selected-work" } = Astro.props
 ---
 
 <nav class="case-nav" aria-label="Sections">

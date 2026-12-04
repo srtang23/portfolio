@@ -180,7 +180,23 @@ const reflections = [
                     Grounded in research-derived user requirements, we rapidly prototyped potential solutions to explore design possibilities, evaluate feasibility, and refine
                     concepts through iterative testing.
                 </p>
-                <div class="panel ph"><p>[Visual: prototypes]</p></div>
+                <p class="body">
+                    Rather than testing each prototype as a complete solution, we intentionally explored different design variables across three areas:
+                </p>
+                <div class="goals areas">
+                    <div class="goal">
+                        <div class="panel ph goal-art"><p>[Image]</p></div>
+                        <p class="area-t">Form factors</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel ph goal-art"><p>[Image]</p></div>
+                        <p class="area-t">Silhouette</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel ph goal-art"><p>[Image]</p></div>
+                        <p class="area-t">Interaction mechanisms</p>
+                    </div>
+                </div>
             </section>
 
             <!-- Outcomes: plain numbers -->
@@ -360,6 +376,13 @@ const reflections = [
         align-items: center;
         gap: 0.4375rem;
         font: 500 13px/1 var(--sans);
+        color: var(--ink);
+    }
+    .areas .panel.ph {
+        min-height: 0;
+    }
+    .area-t {
+        font: 500 15px/1.4 var(--sans);
         color: var(--ink);
     }
     .goal-t {

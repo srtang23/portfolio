@@ -130,15 +130,10 @@ const reflections = [
                         <div class="panel goal-art">
                             <p class="goal-label"><span class="mk"></span>Prioritization</p>
                             <svg viewBox="0 0 200 200" aria-hidden="true">
-                                <line class="track" x1="30" y1="96" x2="170" y2="96" />
-                                <line class="track on" x1="30" y1="96" x2="128" y2="96" />
-                                <circle class="knob" cx="128" cy="96" r="9" />
-                                <line class="track" x1="30" y1="130" x2="170" y2="130" />
-                                <line class="track on" x1="30" y1="130" x2="62" y2="130" />
-                                <circle class="knob" cx="62" cy="130" r="9" />
-                                <line class="track" x1="30" y1="164" x2="170" y2="164" />
-                                <line class="track on" x1="30" y1="164" x2="98" y2="164" />
-                                <circle class="knob" cx="98" cy="164" r="9" />
+                                <polygon class="fulcrum" points="102,148 82,184 122,184" />
+                                <line class="beam" x1="20" y1="124" x2="184" y2="164" />
+                                <circle class="light" cx="45.8" cy="113.8" r="16" />
+                                <circle class="heavy" cx="165.1" cy="128" r="30" />
                             </svg>
                         </div>
                         <p class="goal-t">Identify valued attributes and acceptable tradeoffs.</p>
@@ -372,18 +367,22 @@ const reflections = [
     .bar.hi {
         fill: var(--pg);
     }
-    .track {
-        stroke: #d9d6ce;
+    .beam {
+        stroke: #c9c5bb;
         stroke-width: 3;
         stroke-linecap: round;
     }
-    .track.on {
-        stroke: var(--pg);
+    .fulcrum {
+        fill: #d9d6ce;
+        stroke: #d9d6ce;
+        stroke-width: 6;
+        stroke-linejoin: round;
     }
-    .knob {
-        fill: #fff;
-        stroke: var(--pg);
-        stroke-width: 2;
+    .light {
+        fill: #d3dcf8;
+    }
+    .heavy {
+        fill: var(--pg);
     }
     .bottle {
         fill: #d9d6ce;

@@ -24,9 +24,11 @@ const ratios = [1.78, 1.42, 1.42, 1.78]
                 {
                     [0, 1].map((col) => (
                         <div class="col">
-                            {projects.map((p, i) =>
+                            {projects.map((p, i) => {
+                                const Card = p.locked ? "div" : "a"
+                                return (
                                 i % 2 === col ? (
-                                    <a class="card rise" href={p.href} style={`--d:${col * 0.08}s; --ratio:${ratios[i % ratios.length]}; --order:${i}`}>
+                                    <Card class:list={["card", "rise", { locked: p.locked }]} href={p.locked ? undefined : p.href} aria-disabled={p.locked ? "true" : undefined} style={`--d:${col * 0.08}s; --ratio:${ratios[i % ratios.length]}; --order:${i}`}>
                                         {p.phone ? (
                                             <div class="thumb frame phone-thumb" style={`--bg:${p.phone.bg}`}>
                                                 <div class="device">
@@ -63,9 +65,10 @@ const ratios = [1.78, 1.42, 1.42, 1.78]
                                                 <p class="line">{p.blurb}</p>
                                             </div>
                                         )}
-                                    </a>
-                                ) : null,
-                            )}
+                                    </Card>
+                                ) : null
+                                )
+                            })}
                         </div>
                     ))
                 }
@@ -370,6 +373,11 @@ const ratios = [1.78, 1.42, 1.42, 1.78]
         background: #fff;
     }
 
+
+    /* locked cards show but don't open */
+    .card.locked {
+        cursor: default;
+    }
 </style>
 
 <script>

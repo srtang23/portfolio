@@ -14,11 +14,11 @@ export type Project = {
     descriptor: string // Home card title: the project and what it is
     tagline?: string // Home card: "Name — tagline" with the year; the blurb then shows on hover
     year?: string
-    hidden?: boolean // kept in the data but not shown or reachable
+    locked?: boolean // card shows on Home but doesn't open; the case study page isn't reachable
     phone?: { mp4: string; webm: string; poster: string; bg: string } // Home card: a screen recording in a translucent phone
 }
 
-const allProjects: Project[] = [
+export const projects: Project[] = [
     {
         slug: "smn",
         href: "/work/smn",
@@ -43,6 +43,7 @@ const allProjects: Project[] = [
     },
     {
         slug: "pg",
+        locked: true,
         href: "/work/pg",
         title: "Procter & Gamble",
         blurb: "Design research and strategy to uncover new opportunities for product innovation.",
@@ -57,6 +58,7 @@ const allProjects: Project[] = [
     },
     {
         slug: "scribble",
+        locked: true,
         href: "/work/scribble",
         title: "Scribble",
         blurb: "Turn scattered thoughts into clear next steps.",
@@ -71,7 +73,7 @@ const allProjects: Project[] = [
     },
     {
         slug: "turtlup",
-        hidden: true,
+        locked: true,
         href: "/work/turtlup",
         title: "TurtlUp",
         blurb: "A posture-sensing wearable and web app that turns unconscious slouching into gentle, real-time awareness.",
@@ -87,10 +89,8 @@ const allProjects: Project[] = [
     },
 ]
 
-export const projects = allProjects.filter((p) => !p.hidden)
-
 // Order on the Work page (Home uses the array order above).
-export const workOrder = ["pg", "smn", "scribble"]
+export const workOrder = ["pg", "smn", "scribble", "turtlup"]
 
 export const links = {
     resume: "https://drive.google.com/file/d/1QOjQgCnON-LXrwcXECyTWqXfQvppSQKT/view?usp=sharing",

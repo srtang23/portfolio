@@ -110,6 +110,64 @@ const reflections = [
                     understand the tradeoffs between them. Our goal was to establish a consumer-defined standard of excellence, identify the attributes that drive
                     preferences, and translate them into functional requirements for future concepts.
                 </p>
+                <div class="goals">
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label"><span class="mk"></span>Benchmark</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <line class="base" x1="0" y1="92" x2="200" y2="92" />
+                                <rect class="bar" x="22" y="140" width="22" height="60" />
+                                <rect class="bar" x="52" y="118" width="22" height="82" />
+                                <rect class="bar" x="82" y="128" width="22" height="72" />
+                                <rect class="bar hi" x="112" y="92" width="22" height="108" />
+                                <rect class="bar" x="142" y="150" width="22" height="50" />
+                                <rect class="bar" x="172" y="134" width="22" height="66" />
+                            </svg>
+                        </div>
+                        <h3>Establish a performance benchmark</h3>
+                        <p>Compare existing products to understand what consumers consider an excellent spray and dispensing experience, establishing a baseline for new product development.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label"><span class="mk"></span>Tradeoffs</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <line class="track" x1="30" y1="96" x2="170" y2="96" />
+                                <line class="track on" x1="30" y1="96" x2="128" y2="96" />
+                                <circle class="knob" cx="128" cy="96" r="9" />
+                                <line class="track" x1="30" y1="130" x2="170" y2="130" />
+                                <line class="track on" x1="30" y1="130" x2="62" y2="130" />
+                                <circle class="knob" cx="62" cy="130" r="9" />
+                                <line class="track" x1="30" y1="164" x2="170" y2="164" />
+                                <line class="track on" x1="30" y1="164" x2="98" y2="164" />
+                                <circle class="knob" cx="98" cy="164" r="9" />
+                            </svg>
+                        </div>
+                        <h3>Identify attribute preferences and tradeoffs</h3>
+                        <p>Evaluate intentionally selected product concepts to understand which design characteristics consumers value, what drives their preferences, and where they are willing to compromise.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label"><span class="mk"></span>Fit</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect class="bottle" x="22" y="118" width="34" height="82" rx="5" />
+                                <rect class="bottle" x="30" y="100" width="18" height="18" />
+                                <rect class="nozzle" x="48" y="102" width="10" height="8" />
+                                {
+                                    [
+                                        [72, 106, 2.2], [80, 98, 2], [80, 114, 2], [90, 92, 2.4], [90, 106, 2.6], [90, 120, 2.2],
+                                        [102, 86, 2.2], [102, 100, 2.8], [102, 114, 2.6], [102, 128, 2.2], [116, 80, 2], [116, 94, 2.6],
+                                        [116, 108, 3], [116, 122, 2.6], [116, 136, 2], [132, 76, 1.8], [132, 92, 2.4], [132, 108, 2.8],
+                                        [132, 124, 2.4], [132, 140, 1.8], [150, 72, 1.6], [150, 90, 2], [150, 108, 2.4], [150, 126, 2],
+                                        [150, 144, 1.6], [170, 82, 1.4], [170, 100, 1.8], [170, 118, 1.8], [170, 136, 1.4], [188, 96, 1.2],
+                                        [188, 116, 1.2],
+                                    ].map(([x, y, r]) => <circle class="mist" cx={x} cy={y} r={r} />)
+                                }
+                            </svg>
+                        </div>
+                        <h3>Validate intuitive interaction and perceived fit</h3>
+                        <p>Capture consumers’ instinctive reactions to prototypes, assessing ease of interaction, perceived functionality, and how naturally the concepts could fit into their everyday lives.</p>
+                    </div>
+                </div>
                 <figure class="frame ov-photo">
                     <img class="board" src="/images/pg/prototype-board.jpg?v=3" width="1304" height="668" loading="lazy" alt="A board of twelve spray prototypes, each photographed with its spray pattern and tagged with sticky notes for range, spread, mist, burst, visibility, volume, press and sound." />
                 </figure>
@@ -266,6 +324,85 @@ const reflections = [
         aspect-ratio: auto;
         background: #fff;
     }
+    /* define: three research goals */
+    .goals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 0.4167rem;
+    }
+    .goal-art {
+        aspect-ratio: 1;
+        margin-bottom: 0.875rem;
+    }
+    .goal-art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .goal-label {
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4375rem;
+        font: 500 13px/1 var(--sans);
+        color: var(--ink);
+    }
+    .goal-label .mk {
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--pg);
+    }
+    .goal h3 {
+        font: 500 0.9375rem/1.35 var(--sans);
+        color: var(--ink);
+    }
+    .goal p {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+    .goals {
+        --pg: #2f5fe0;
+    }
+    .base {
+        stroke: var(--pg);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+    }
+    .bar {
+        fill: #d9d6ce;
+    }
+    .bar.hi {
+        fill: var(--pg);
+    }
+    .track {
+        stroke: #d9d6ce;
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .track.on {
+        stroke: var(--pg);
+    }
+    .knob {
+        fill: #fff;
+        stroke: var(--pg);
+        stroke-width: 2;
+    }
+    .bottle {
+        fill: #d9d6ce;
+    }
+    .nozzle {
+        fill: var(--pg);
+    }
+    .mist {
+        fill: var(--pg);
+        opacity: 0.55;
+    }
     .role-label {
         color: var(--ink);
         font-weight: 500;
@@ -362,6 +499,7 @@ const reflections = [
         color: var(--ink);
     }
     @media (max-width: 809.98px) {
+        .goals,
         .outs-row,
         .outs-row.two,
         .insights-ph,

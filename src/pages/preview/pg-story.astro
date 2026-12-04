@@ -13,14 +13,7 @@ const sections = [
     { id: "define", label: "Define" },
     { id: "alignment", label: "Stakeholder alignment" },
     { id: "iterate", label: "Iterate" },
-    { id: "outcomes", label: "Outcomes" },
-    { id: "problem", label: "Problem" },
-    { id: "opportunity", label: "Opportunity" },
-    { id: "solution", label: "Solution" },
-    { id: "research", label: "Research" },
-    { id: "process", label: "Pivot" },
-    { id: "needs", label: "My role" },
-    { id: "results", label: "Results" },
+    { id: "final-solution", label: "Final solution" },
     { id: "reflection", label: "Reflection" },
 ]
 
@@ -29,21 +22,6 @@ const info = [
     { h: "Team", items: ["4 Designers"] },
     { h: "Timeline", items: ["Sep – Dec 2026", "(4 months)"] },
     { h: "Skills", items: ["Consumer Research", "Insight Synthesis", "Design Strategy"] },
-]
-const outcomes = [
-    { value: "[Number]", text: "[what it measures]" },
-    { value: "[Number]", text: "[what it measures]" },
-    { value: "[Number]", text: "[what it measures]" },
-]
-const steps = [
-    { h: "[Solution feature 1]", p: "[One line: what it does and the need it answers.]" },
-    { h: "[Solution feature 2]", p: "[One line: what it does and the need it answers.]" },
-    { h: "[Solution feature 3]", p: "[One line: what it does and the need it answers.]" },
-]
-const insights = ["[Insight 1]", "[Insight 2]", "[Insight 3]", "[Insight 4]"]
-const reflections = [
-    { h: "[Lesson 1]", p: "[One sentence on what you learned.]" },
-    { h: "[Lesson 2]", p: "[One sentence on what you learned.]" },
 ]
 ---
 
@@ -226,94 +204,12 @@ const reflections = [
                 </div>
             </section>
 
-            <!-- Outcomes: plain numbers -->
-            <section id="outcomes" class="sec">
-                <p class="tag">#outcomes</p>
-                <div class="outs-row">
-                    {
-                        outcomes.map((o) => (
-                            <div>
-                                <p class="ov">{o.value}</p>
-                                <p class="ot">{o.text}</p>
-                            </div>
-                        ))
-                    }
-                </div>
-            </section>
-
-            <!-- Problem: two headlines that read as one sentence, turning on "…but" -->
-            <section id="problem" class="sec">
-                <p class="tag">#problem</p>
-                <h2 class="h">[The problem, first half…]</h2>
-                <p class="body">[One or two sentences: the business problem, then the user problem.]</p>
-                <div class="panel ph"><p>[Visual: the problem]</p></div>
-                <h2 class="h cont">[…but the constraint, second half.]</h2>
-                <p class="body">[One sentence: what you couldn’t change.]</p>
-            </section>
-
-            <!-- Opportunity -->
-            <section id="opportunity" class="sec">
-                <p class="tag">#opportunity</p>
-                <h2 class="h">[What if… / How might we…]</h2>
-                <div class="panel ph"><p>[Visual: the opportunity]</p></div>
-            </section>
-
-            <!-- Solution: one line per feature, with a visual -->
-            <section id="solution" class="sec">
-                <p class="tag">#solution</p>
-                <div class="sol">
-                    <div class="panel ph tall"><p>[Visual: the concept]</p></div>
-                    <div class="sol-steps">
-                        {
-                            steps.map((s) => (
-                                <div>
-                                    <h3>{s.h}</h3>
-                                    <p class="body">{s.p}</p>
-                                </div>
-                            ))
-                        }
-                    </div>
-                </div>
-            </section>
-
-            <!-- Research -->
-            <section id="research" class="sec">
-                <p class="tag">#research</p>
-                <h2 class="h">[Research headline]</h2>
-                <p class="body">[One or two sentences: who you spoke to and how.]</p>
-                <div class="panel insights-ph">
-                    {
-                        insights.map((x) => (
-                            <div class="ins">
-                                <span class="ins-img" />
-                                <p>{x}</p>
-                            </div>
-                        ))
-                    }
-                </div>
-            </section>
-
-            <!-- Pivot -->
-            <section id="process" class="sec">
-                <p class="tag">#pivot</p>
-                <h2 class="h">[From … to …]</h2>
-                <div class="panel ph"><p>[Visual: how the challenge narrowed]</p></div>
-            </section>
-
-            <!-- My role -->
-            <section id="needs" class="sec">
-                <p class="tag">#my-role</p>
-                <h2 class="h">[Question you led the team to answer]</h2>
-                <p class="body">[Two or three sentences on how you led the synthesis or strategy.]</p>
-                <div class="panel ph"><p>[Visual: your process, e.g. the triple-diamond diagram or a synthesis board]</p></div>
-            </section>
-
-            <!-- Results -->
-            <section id="results" class="sec">
-                <p class="tag">#results</p>
-                <h2 class="h">[What you delivered]</h2>
-                <p class="body">[One or two sentences: the final pitch, deliverables, and how P&G responded.]</p>
-                <div class="panel ph"><p>[Visual: final pitch, quotes or photos]</p></div>
+            <!-- Final solution -->
+            <section id="final-solution" class="sec">
+                <p class="tag">#final-solution</p>
+                <h2 class="h">[Final solution headline]</h2>
+                <p class="body">[One or two sentences: the final concept and how it answers what consumers need.]</p>
+                <div class="panel ph"><p>[Visual: final solution]</p></div>
             </section>
 
             <!-- Reflection: laid out like the outcomes -->

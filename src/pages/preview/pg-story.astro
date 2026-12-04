@@ -142,19 +142,12 @@ const reflections = [
                         <div class="panel goal-art">
                             <p class="goal-label"><span class="mk"></span>Validation</p>
                             <svg viewBox="0 0 200 200" aria-hidden="true">
-                                <rect class="bottle" x="22" y="118" width="34" height="82" rx="5" />
-                                <rect class="bottle" x="30" y="100" width="18" height="18" />
-                                <rect class="nozzle" x="48" y="102" width="10" height="8" />
-                                {
-                                    [
-                                        [72, 106, 2.2], [80, 98, 2], [80, 114, 2], [90, 92, 2.4], [90, 106, 2.6], [90, 120, 2.2],
-                                        [102, 86, 2.2], [102, 100, 2.8], [102, 114, 2.6], [102, 128, 2.2], [116, 80, 2], [116, 94, 2.6],
-                                        [116, 108, 3], [116, 122, 2.6], [116, 136, 2], [132, 76, 1.8], [132, 92, 2.4], [132, 108, 2.8],
-                                        [132, 124, 2.4], [132, 140, 1.8], [150, 72, 1.6], [150, 90, 2], [150, 108, 2.4], [150, 126, 2],
-                                        [150, 144, 1.6], [170, 82, 1.4], [170, 100, 1.8], [170, 118, 1.8], [170, 136, 1.4], [188, 96, 1.2],
-                                        [188, 116, 1.2],
-                                    ].map(([x, y, r]) => <circle class="mist" cx={x} cy={y} r={r} />)
-                                }
+                                <path class="bulb" d="M82,134 A38.5,38.5 0 1 1 118,134 L114,152 L86,152 Z" />
+                                <rect class="screw" x="87" y="156" width="26" height="7" rx="3" />
+                                <rect class="screw" x="89" y="166" width="22" height="7" rx="3" />
+                                <rect class="screw" x="95" y="176" width="10" height="5" rx="2.5" />
+                                <path class="qmark" d="M89,92 C89,79 111,79 111,92 C111,101 100,102 100,112" />
+                                <circle class="qdot" cx="100" cy="124" r="3.6" />
                             </svg>
                         </div>
                         <p class="goal-t">Assess intuitive interaction and perceived fit, building on assumptions from the in-home visits.</p>
@@ -384,15 +377,20 @@ const reflections = [
     .heavy {
         fill: var(--pg);
     }
-    .bottle {
+    .bulb {
+        fill: var(--pg);
+    }
+    .screw {
         fill: #d9d6ce;
     }
-    .nozzle {
-        fill: var(--pg);
+    .qmark {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 6;
+        stroke-linecap: round;
     }
-    .mist {
-        fill: var(--pg);
-        opacity: 0.55;
+    .qdot {
+        fill: #fff;
     }
     .role-label {
         color: var(--ink);

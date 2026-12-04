@@ -105,7 +105,7 @@ const nextSteps = [
 ]
 ---
 
-<Base nav="case" title="TurtlUp · Sophia Tang" description="A posture-sensing wearable and the companion web app that makes its feedback understandable and adjustable.">
+<Base nav="case" title="TurtlUp — Sophia Tang" description="A posture-sensing wearable and the companion web app that makes its feedback understandable and adjustable.">
     <CaseNav sections={sections} />
 
     <main class="case tu" style="--hero-bg: url('/images/turtlup/hero-bg.jpg')">

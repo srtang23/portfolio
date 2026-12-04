@@ -53,7 +53,7 @@ const reflections = [
 ]
 ---
 
-<Base nav="case" title="Procter & Gamble · Sophia Tang" description="Design research and strategy to uncover new opportunities for product innovation.">
+<Base nav="case" title="Procter & Gamble — Sophia Tang" description="Design research and strategy to uncover new opportunities for product innovation.">
     <CaseNav sections={sections} />
 
     <main class="case">

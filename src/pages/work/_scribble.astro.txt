@@ -37,7 +37,7 @@ const info = [
 ]
 ---
 
-<Base nav="case" title="Scribble · Sophia Tang" description="Scribble, an AI planning app that turns scattered thoughts into clear next steps.">
+<Base nav="case" title="Scribble — Sophia Tang" description="Scribble, an AI planning app that turns scattered thoughts into clear next steps.">
     <CaseNav sections={sections} />
 
     <main class="case" style="--hero-bg: #4a4f52">

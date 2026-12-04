@@ -14,10 +14,11 @@ export type Project = {
     descriptor: string // Home card title: the project and what it is
     tagline?: string // Home card: "Name — tagline" with the year; the blurb then shows on hover
     year?: string
+    hidden?: boolean // kept in the data but not shown or reachable
     phone?: { mp4: string; webm: string; poster: string; bg: string } // Home card: a screen recording in a translucent phone
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
     {
         slug: "smn",
         href: "/work/smn",
@@ -70,6 +71,7 @@ export const projects: Project[] = [
     },
     {
         slug: "turtlup",
+        hidden: true,
         href: "/work/turtlup",
         title: "TurtlUp",
         blurb: "A posture-sensing wearable and web app that turns unconscious slouching into gentle, real-time awareness.",
@@ -85,8 +87,10 @@ export const projects: Project[] = [
     },
 ]
 
+export const projects = allProjects.filter((p) => !p.hidden)
+
 // Order on the Work page (Home uses the array order above).
-export const workOrder = ["pg", "smn", "scribble", "turtlup"]
+export const workOrder = ["pg", "smn", "scribble"]
 
 export const links = {
     resume: "https://drive.google.com/file/d/1QOjQgCnON-LXrwcXECyTWqXfQvppSQKT/view?usp=sharing",

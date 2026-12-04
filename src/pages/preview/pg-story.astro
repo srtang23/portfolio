@@ -1,0 +1,328 @@
+---
+// Unlisted: P&G case study skeleton in the same story-first flow as Spilt Milk Nannies.
+// Text in [square brackets] is a placeholder still to be written; dashed panels mark visuals.
+import Base from "../../layouts/Base.astro"
+import "../../styles/case-mobile.css"
+import "../../styles/case-enter.css"
+import CaseNav from "../../components/CaseNav.astro"
+import "../../styles/case.css"
+
+const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "outcomes", label: "Outcomes" },
+    { id: "problem", label: "Problem" },
+    { id: "opportunity", label: "Opportunity" },
+    { id: "solution", label: "Solution" },
+    { id: "research", label: "Research" },
+    { id: "process", label: "Pivot" },
+    { id: "needs", label: "My role" },
+    { id: "results", label: "Results" },
+    { id: "reflection", label: "Reflection" },
+]
+
+const info = [
+    { h: "My Role", items: ["Design Research Lead", "Design Strategist"] },
+    { h: "Team", items: ["[Team size]"] },
+    { h: "Timeline", items: ["[Dates]", "([Length])"] },
+    { h: "Skills", items: ["Consumer Research", "Insight Synthesis", "Design Strategy"] },
+]
+const outcomes = [
+    { value: "[Number]", text: "[what it measures]" },
+    { value: "[Number]", text: "[what it measures]" },
+    { value: "[Number]", text: "[what it measures]" },
+]
+const steps = [
+    { h: "[Solution feature 1]", p: "[One line: what it does and the need it answers.]" },
+    { h: "[Solution feature 2]", p: "[One line: what it does and the need it answers.]" },
+    { h: "[Solution feature 3]", p: "[One line: what it does and the need it answers.]" },
+]
+const insights = ["[Insight 1]", "[Insight 2]", "[Insight 3]", "[Insight 4]"]
+const reflections = [
+    { h: "[Lesson 1]", p: "[One sentence on what you learned.]" },
+    { h: "[Lesson 2]", p: "[One sentence on what you learned.]" },
+]
+---
+
+<Base nav="case" noindex title="Preview · Procter & Gamble — Sophia Tang">
+    <CaseNav sections={sections} />
+
+    <main class="case" style="--hero-bg: url('/images/pg/hero-bg.jpg')">
+        <header id="introduction" class="hero">
+            <div class="grain" aria-hidden="true"></div>
+            <div class="title-area">
+                <h1>Procter &amp; Gamble<br />Air Care Innovation</h1>
+            </div>
+            <div class="hero-window pg-window">
+                <img class="pg-hero-img" src="/images/pg/hero.png" alt="The P&G logo above a row of P&G products" width="1536" height="1024" fetchpriority="high" />
+            </div>
+        </header>
+
+        <div class="content first">
+            <dl class="info">
+                {
+                    info.map((col) => (
+                        <div class="info-col">
+                            <dt>{col.h}</dt>
+                            <dd>
+                                {col.items.map((t) => (
+                                    <span>{t}</span>
+                                ))}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <!-- Overview: what the company/brief is, what we did, my role -->
+            <section id="overview" class="sec">
+                <p class="tag">#overview</p>
+                <h2 class="h">[One line: what P&G asked for, or what the project is.]</h2>
+                <p class="body">[Two or three sentences: the brief, the team and timeline, and how you reframed it into a focused design challenge.]</p>
+                <p class="body"><span class="role-label">My role</span> [One or two sentences on what you led.]</p>
+            </section>
+
+            <!-- Outcomes: plain numbers -->
+            <section id="outcomes" class="sec">
+                <p class="tag">#outcomes</p>
+                <div class="outs-row">
+                    {
+                        outcomes.map((o) => (
+                            <div>
+                                <p class="ov">{o.value}</p>
+                                <p class="ot">{o.text}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- Problem: two headlines that read as one sentence, turning on "…but" -->
+            <section id="problem" class="sec">
+                <p class="tag">#problem</p>
+                <h2 class="h">[The problem, first half…]</h2>
+                <p class="body">[One or two sentences: the business problem, then the user problem.]</p>
+                <div class="panel ph"><p>[Visual: the problem]</p></div>
+                <h2 class="h cont">[…but the constraint, second half.]</h2>
+                <p class="body">[One sentence: what you couldn’t change.]</p>
+            </section>
+
+            <!-- Opportunity -->
+            <section id="opportunity" class="sec">
+                <p class="tag">#opportunity</p>
+                <h2 class="h">[What if… / How might we…]</h2>
+                <div class="panel ph"><p>[Visual: the opportunity]</p></div>
+            </section>
+
+            <!-- Solution: one line per feature, with a visual -->
+            <section id="solution" class="sec">
+                <p class="tag">#solution</p>
+                <div class="sol">
+                    <div class="panel ph tall"><p>[Visual: the concept]</p></div>
+                    <div class="sol-steps">
+                        {
+                            steps.map((s) => (
+                                <div>
+                                    <h3>{s.h}</h3>
+                                    <p class="body">{s.p}</p>
+                                </div>
+                            ))
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Research -->
+            <section id="research" class="sec">
+                <p class="tag">#research</p>
+                <h2 class="h">[Research headline]</h2>
+                <p class="body">[One or two sentences: who you spoke to and how.]</p>
+                <div class="panel insights-ph">
+                    {
+                        insights.map((x) => (
+                            <div class="ins">
+                                <span class="ins-img" />
+                                <p>{x}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- Pivot -->
+            <section id="process" class="sec">
+                <p class="tag">#pivot</p>
+                <h2 class="h">[From … to …]</h2>
+                <div class="panel ph"><p>[Visual: how the challenge narrowed]</p></div>
+            </section>
+
+            <!-- My role -->
+            <section id="needs" class="sec">
+                <p class="tag">#my-role</p>
+                <h2 class="h">[Question you led the team to answer]</h2>
+                <p class="body">[Two or three sentences on how you led the synthesis or strategy.]</p>
+                <div class="panel ph"><p>[Visual: your process, e.g. the triple-diamond diagram or a synthesis board]</p></div>
+            </section>
+
+            <!-- Results -->
+            <section id="results" class="sec">
+                <p class="tag">#results</p>
+                <h2 class="h">[What you delivered]</h2>
+                <p class="body">[One or two sentences: the final pitch, deliverables, and how P&G responded.]</p>
+                <div class="panel ph"><p>[Visual: final pitch, quotes or photos]</p></div>
+            </section>
+
+            <!-- Reflection: laid out like the outcomes -->
+            <section id="reflection" class="sec">
+                <p class="tag">#reflection</p>
+                <div class="outs-row two">
+                    {
+                        reflections.map((r) => (
+                            <div>
+                                <p class="ov">{r.h}</p>
+                                <p class="ot">{r.p}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+        </div>
+    </main>
+</Base>
+
+<style>
+    /* layout and type follow the SMN case study */
+    main.case .content {
+        gap: 3.3333rem;
+        padding-top: 1.6667rem;
+        padding-bottom: 1.6667rem;
+    }
+    main.case .content.first {
+        padding-top: 6rem;
+        padding-bottom: 7.5rem;
+    }
+    main.case .sec {
+        gap: 0.8333rem;
+    }
+    main.case .sec > .tag + .h,
+    main.case .sec > .h + .body {
+        margin-top: 0.2083rem;
+    }
+    main.case .h.cont {
+        margin-top: 1.25rem;
+    }
+    main.case .info dt {
+        font: 500 15px/1.4 var(--para);
+        color: var(--label);
+    }
+    main.case .info dd {
+        font: 400 15px/1.4 var(--para);
+        color: var(--ink);
+    }
+    .role-label {
+        color: var(--ink);
+        font-weight: 500;
+        margin-right: 0.375rem;
+    }
+
+    /* P&G hero image */
+    .hero .pg-window {
+        width: 40rem;
+        max-width: 84%;
+        height: 22rem;
+        display: block;
+    }
+    .hero .pg-hero-img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* outcomes and reflection rows */
+    .outs-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    .outs-row.two {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ov {
+        font: 500 0.9375rem/1.3 var(--sans);
+        color: var(--ink);
+    }
+    .ot {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+
+    /* placeholder visuals */
+    .panel.ph {
+        display: grid;
+        place-items: center;
+        min-height: 16rem;
+        border-style: dashed;
+    }
+    .panel.ph.tall {
+        min-height: 26rem;
+    }
+    .ph p,
+    .ins p {
+        position: relative;
+        z-index: 1;
+        font: 400 14px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .sol {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+    .sol-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .sol-steps h3 {
+        font: 500 1.0625rem/1.3 var(--serif);
+        color: var(--ink);
+        margin-bottom: 0.25rem;
+    }
+    .insights-ph {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        padding: 0.875rem;
+    }
+    .ins {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        padding: 0.375rem 0.375rem 0.875rem;
+        background: var(--white);
+        border-radius: 4px;
+    }
+    .ins-img {
+        aspect-ratio: 2.5;
+        border-radius: 4px;
+        background: #f0f0f0;
+    }
+    .ins p {
+        padding: 0 0.5rem;
+        color: var(--ink);
+    }
+    @media (max-width: 809.98px) {
+        .outs-row,
+        .outs-row.two,
+        .insights-ph,
+        .sol {
+            grid-template-columns: 1fr;
+        }
+        .hero .pg-window {
+            max-width: 88%;
+            height: 13.125rem;
+        }
+    }
+</style>

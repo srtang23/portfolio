@@ -185,16 +185,43 @@ const reflections = [
                 </p>
                 <div class="goals areas">
                     <div class="goal">
-                        <div class="panel ph goal-art"><p>[Image]</p></div>
-                        <p class="area-t">Form factors</p>
+                        <div class="panel goal-art">
+                            <p class="goal-label">Size &amp; Proportions</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect class="bar" x="28" y="140" width="42" height="60" rx="6" />
+                                <rect class="bar" x="41" y="128" width="16" height="9" rx="2" />
+                                <rect class="bar hi" x="84" y="84" width="30" height="116" rx="6" />
+                                <rect class="bar hi" x="92" y="72" width="14" height="9" rx="2" />
+                                <rect class="bar" x="128" y="116" width="36" height="84" rx="6" />
+                                <rect class="bar" x="139" y="104" width="14" height="9" rx="2" />
+                            </svg>
+                        </div>
+                        <p class="area-t">Variations in physical dimensions and proportions.</p>
                     </div>
                     <div class="goal">
-                        <div class="panel ph goal-art"><p>[Image]</p></div>
-                        <p class="area-t">Silhouette</p>
+                        <div class="panel goal-art">
+                            <p class="goal-label">Silhouette &amp; Form</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <path class="light" d="M26,200 V124 A22,22 0 0 1 70,124 V200 Z" />
+                                <path class="heavy" d="M82,200 V112 L104,78 L126,112 V200 Z" />
+                                <path class="bar" d="M138,200 V118 Q138,104 152,104 H162 Q176,104 176,118 V200 Z" />
+                            </svg>
+                        </div>
+                        <p class="area-t">Exploration of distinct shapes and visual profiles.</p>
                     </div>
                     <div class="goal">
-                        <div class="panel ph goal-art"><p>[Image]</p></div>
-                        <p class="area-t">Interaction mechanisms</p>
+                        <div class="panel goal-art">
+                            <p class="goal-label">Interaction Mechanism</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <g transform="translate(4 12)">
+                                <path class="heavy" d="M104.8,96.4 L107.3,98.5 L116.7,92.4 L122.6,99.9 L114.3,107.6 L115.8,110.5 L116.9,113.6 L128.1,113.0 L129.5,122.4 L118.5,125.0 L118.2,128.2 L117.7,131.4 L127.7,136.5 L124.2,145.4 L113.4,142.1 L111.6,144.8 L109.5,147.3 L115.6,156.7 L108.1,162.6 L100.4,154.3 L97.5,155.8 L94.4,156.9 L95.0,168.1 L85.6,169.5 L83.0,158.5 L79.8,158.2 L76.6,157.7 L71.5,167.7 L62.6,164.2 L65.9,153.4 L63.2,151.6 L60.7,149.5 L51.3,155.6 L45.4,148.1 L53.7,140.4 L52.2,137.5 L51.1,134.4 L39.9,135.0 L38.5,125.6 L49.5,123.0 L49.8,119.8 L50.3,116.6 L40.3,111.5 L43.8,102.6 L54.6,105.9 L56.4,103.2 L58.5,100.7 L52.4,91.3 L59.9,85.4 L67.6,93.7 L70.5,92.2 L73.6,91.1 L73.0,79.9 L82.4,78.5 L85.0,89.5 L88.2,89.8 L91.4,90.3 L96.5,80.3 L105.4,83.8 L102.1,94.6 Z" />
+                                <circle class="hole" cx="84" cy="124" r="11" />
+                                <path class="bar" d="M119.9,96.0 L118.2,93.5 L107.3,96.3 L104.6,86.6 L115.4,83.4 L115.5,80.4 L116.1,77.4 L106.4,71.7 L111.4,62.9 L121.3,68.3 L123.5,66.3 L126.0,64.6 L123.2,53.7 L132.9,51.0 L136.1,61.8 L139.1,61.9 L142.1,62.5 L147.8,52.8 L156.6,57.8 L151.2,67.7 L153.2,69.9 L154.9,72.4 L165.8,69.6 L168.5,79.3 L157.7,82.5 L157.5,85.5 L157.0,88.5 L166.7,94.2 L161.7,103.0 L151.8,97.6 L149.6,99.6 L147.1,101.3 L149.9,112.2 L140.2,114.9 L136.9,104.1 L134.0,104.0 L131.0,103.4 L125.3,113.1 L116.5,108.1 L121.9,98.2 Z" />
+                                <circle class="hole" cx="136.5" cy="83.0" r="7" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="area-t">Alternative ways of activating and operating the product.</p>
                     </div>
                 </div>
                 <figure class="frame ov-photo small">
@@ -381,12 +408,15 @@ const reflections = [
         font: 500 13px/1 var(--sans);
         color: var(--ink);
     }
-    .areas .panel.ph {
-        min-height: 0;
-    }
     .area-t {
-        font: 500 15px/1.4 var(--sans);
-        color: var(--ink);
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .areas {
+        --pg: var(--accent);
+    }
+    .hole {
+        fill: #f4f3ef;
     }
     .goal-t {
         font: 400 15px/1.5 var(--sans);

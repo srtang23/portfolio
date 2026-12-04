@@ -4,18 +4,20 @@ import "../../styles/case-mobile.css"
 import "../../styles/case-enter.css"
 import CaseNav from "../../components/CaseNav.astro"
 import StoryPhone from "../../components/smn/StoryPhone.astro"
-import RevealBand from "../../components/smn/RevealBand.astro"
 import NeedsShift from "../../components/smn/NeedsShift.astro"
+import Journey from "../../components/smn/Journey.astro"
+import FlowMap from "../../components/smn/FlowMap.astro"
+import StickyBoard from "../../components/smn/StickyBoard.astro"
 
 const sections = [
     { id: "overview", label: "Overview" },
-    { id: "solution", label: "Solution" },
+    { id: "outcomes", label: "Outcomes" },
     { id: "problem", label: "Problem" },
-    { id: "challenge", label: "Challenge" },
+    { id: "opportunity", label: "Opportunity" },
+    { id: "solution", label: "Solution" },
     { id: "research", label: "Research" },
     { id: "process", label: "Pivot" },
-    { id: "my-role", label: "My role" },
-    { id: "opportunity", label: "Opportunity" },
+    { id: "needs", label: "My role" },
     { id: "results", label: "Results" },
     { id: "reflection", label: "Reflection" },
 ]
@@ -28,19 +30,19 @@ const info = [
 ]
 
 const outcomes = [
-    { label: "Steps to set availability", value: "10 → 6 steps", text: "A 40% reduction in steps, from start to saved." },
-    { label: "Recurring availability setup", value: "~50% less time", text: "Estimated reduction in time spent setting up recurring availability." },
-    { label: "Developer handoff", value: "Dev-ready", text: "Audited for usability, with type styles and reusable components, handed off in Figma Dev Mode." },
+    { value: "10 to 6", text: "steps to set availability, a 40% reduction" },
+    { value: "50%", text: "less time to set recurring availability in the last usability testing" },
+    { value: "3 to 1", text: "screens needed to evaluate an open appointment" },
 ]
 
 const steps = [
     {
-        h: "A Central Starting Point for Everyone",
+        h: "One home for the work around every booking",
         p: "We brought key information and actions into one place, helping nannies move more seamlessly between managing availability, finding shifts, and taking on work.",
     },
     {
         h: "Making Time Easier to Manage",
-        p: "We simplified the availability management process by reducing unnecessary steps and making schedule updates more intuitive, allowing nannies to easily adjust their availability and stay open to new shift opportunities with less effort.",
+        p: "We simplified availability management by reducing repetitive steps and making schedule updates faster and more intuitive.",
     },
     {
         h: "A Clearer View of What’s Ahead",
@@ -95,16 +97,12 @@ const quotes = [
 
 const reflections = [
     {
-        h: "Look beyond the interface",
-        p: "What began as a platform redesign became a study of how nannies, families and coordinators work together across the whole service. A service design lens taught me to design for the relationships and processes around a product, not just its screens.",
+        h: "Every user experience is part of a larger system.",
+        p: "Nannies work across the platform, texts, calls and coordinators, so it’s not just about better screens, but how they connect.",
     },
     {
-        h: "Find focus in complexity",
-        p: "Research surfaced more opportunities than we could pursue. Leading prioritization taught me to separate interesting findings from essential needs, and to turn a broad challenge into focused directions.",
-    },
-    {
-        h: "Design within constraints",
-        p: "Nannies wanted more control over bookings, but changing the booking model was out of scope. I learned to balance their needs with the client’s goals and improve the experience within what we could realistically change.",
+        h: "Bridging the ideal vision and what’s possible today.",
+        p: "I learned to identify what matters most in an ideal experience and translate those qualities into meaningful improvements within existing constraints.",
     },
 ]
 
@@ -155,32 +153,79 @@ const img = (f: string) => `/images/smn/${f}`
                 }
             </dl>
 
-            <!-- Overview -->
+            <!-- Overview: what we did and why it mattered, my role -->
             <section id="overview" class="sec">
                 <p class="tag">#overview</p>
-                <h2 class="h">Reimagining the nanny side of Spilt Milk Nannies around caregivers’ core workflows, resulting in 40% fewer scheduling steps.</h2>
+                <h2 class="h">Spilt Milk Nannies connects families with local caregivers for flexible childcare.</h2>
                 <p class="body">
-                    Spilt Milk Nannies connects families seeking flexible childcare with nannies looking for work. The platform had long prioritized parents, so as a team of 4 designers
-                    over 11 weeks, we redesigned how nannies manage availability, find shifts and take on work.
+                    Families can book appointments through posted availability or open requests. With the platform historically focused on families, the client sought to
+                    improve nanny engagement and retention. We reframed these broad business goals into a focused design challenge, reimagining the nanny-facing platform
+                    around caregivers’ core workflows and unmet needs.
                 </p>
-                <div class="outcomes">
-                    {
-                        outcomes.map((o, i) => (
-                            <div class="card outcome reveal" style={`--delay:${i * 0.08}s`}>
-                                <p class="tag">{o.label}</p>
-                                <p class="value">{o.value}</p>
-                                <p class="body">{o.text}</p>
-                            </div>
-                        ))
-                    }
+                <p class="body">
+                    <span class="role-label">My role</span> I led research synthesis and problem framing, helping the team distinguish between what nannies asked for and what they were
+                    actually trying to accomplish. By evaluating pain points against core workflows and project constraints, I guided the team toward focused design priorities that
+                    addressed the needs behind those requests.
+                </p>
+            </section>
+
+            <!-- Outcomes -->
+            <section id="outcomes" class="sec">
+                <p class="tag">#outcomes</p>
+                <div class="outcomes reveal">
+                    <div class="outs-row">
+                        {
+                            outcomes.map((o) => (
+                                <div class="out">
+                                    <p class="ov">{o.value}</p>
+                                    <p class="ot">{o.text}</p>
+                                </div>
+                            ))
+                        }
+                    </div>
                 </div>
             </section>
 
-            <!-- Solution -->
-            <section id="solution" class="sec story">
+            <!-- Problem -->
+            <section id="problem" class="sec">
+                <p class="tag">#problem</p>
+                <h2 class="h">Nannies were managing much of their work off the platform…</h2>
+                <p class="body">
+                    The platform handled bookings, but preparing for sessions, handling changes and following up happened over texts and calls. That’s a problem for Spilt Milk
+                    Nannies, who wanted nannies more engaged and staying longer, but it’s also a problem for nannies, who carried the extra effort.
+                </p>
+                <div class="panel jwrap"><Journey /></div>
+                <h2 class="h cont">…but we couldn’t change how families book.</h2>
+                <p class="body">
+                    Our redesign was limited to the nanny-facing experience. The family booking flow remained unchanged, so any improvements had to work within the existing booking
+                    system.
+                </p>
+                <div class="panel flow"><FlowMap /></div>
+            </section>
+        </div>
+
+        <!-- Opportunity -->
+        <div class="content opp-wrap">
+            <section id="opportunity" class="opp-all">
+                <!-- The opportunity question -->
+                <div class="o o1">
+                    <p class="tag">#opportunity</p>
+                    <h2 class="h opp-h">What if nannies could manage the whole job in one place, not just the booking?</h2>
+                    <div class="panel opp-panel">
+                        <p class="opp-q">How might we create a more connected, intuitive experience for nannies throughout their caregiving journey?</p>
+                        <div class="opp-journey"><Journey fill /></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="content">
+            <!-- Solution: one headline and one line, then the four features -->
+            <!-- Solution: the tag and phone stay in place while the steps scroll past -->
+            <section id="solution" class="sec story features">
                 <div class="phone-col">
                     <p class="tag">#solution</p>
-                    <StoryPhone count={steps.length} />
+                    <StoryPhone count={steps.length} srcs={["/video/smn/story-home.mp4"]} />
                 </div>
                 <div class="steps">
                     {
@@ -194,37 +239,6 @@ const img = (f: string) => `/images/smn/${f}`
                 </div>
             </section>
 
-            <!-- Problem -->
-            <section id="problem" class="sec">
-                <p class="tag">#problem</p>
-                <h2 class="h">A two-sided service, one side had been overlooked.</h2>
-                <p class="body">
-                    Nannies had varying schedules and preferences for finding work, but the existing platform offered limited flexibility in how they managed availability and
-                    discovered shifts.
-                </p>
-                <div class="panel flow">
-                    <video
-                        data-loop
-                        poster={img("flow-poster.jpg")}
-                        muted
-                        loop
-                        playsinline
-                        preload="metadata"
-                        aria-label="Animated booking flow: the nanny side and family side build up, the booking path is highlighted, then the nanny side grows to take over."
-                    >
-                        <source src="/video/smn/flow.mp4" type="video/mp4" />
-                        <source src="/video/smn/flow.webm" type="video/webm" />
-                    </video>
-                </div>
-            </section>
-        </div>
-
-        <RevealBand
-            id="challenge"
-            text="How might we **simplify this experience** and explore ways to **encourage greater engagement**, **shift participation**, and **long-term retention?**"
-        />
-
-        <div class="content">
             <!-- Research -->
             <section id="research" class="sec gap-16">
                 <p class="tag">#research</p>
@@ -254,47 +268,71 @@ const img = (f: string) => `/images/smn/${f}`
             <!-- Pivot -->
             <section id="process" class="sec">
                 <p class="tag">#pivot</p>
-                <h2 class="h">The biggest problem was hiding in the workflow.</h2>
-                <p class="body">
-                    Our research revealed a gap between getting booked and managing the work that followed. While the platform supported finding and accepting shifts, much of
-                    the caregiving journey, from preparing for sessions to coordinating changes and following up, happened across disconnected channels. These small moments of
-                    friction accumulated over time, adding effort to everyday participation and making it harder for nannies to stay engaged.
-                </p>
-                <div class="panel journey">
-                    <picture>
-                        <source media="(max-width: 809.98px)" srcset={img("journey-phone.png")} />
-                        <img
-                            src={img("journey.png")}
-                            loading="lazy"
-                            alt="Nanny journey: post availability, browse shifts, accept a booking and get booked happen on the platform; preparing, managing changes, the session itself and follow up are handled off the platform."
-                        />
-                    </picture>
+                <h2 class="h pv-h">From “keep nannies engaged” to “make the work easier.”</h2>
+                <!-- narrowing visual, two ways (?z=zoom|reframe|but) -->
+                <script is:inline>
+                    document.documentElement.dataset.z = new URLSearchParams(location.search).get("z") || "zoom"
+                </script>
+                <div class="narrow z-but">
+                    <p class="but-a">The client wanted nannies more engaged and staying longer…</p>
+                    <p class="but-b">…but the real problem was the work around every booking.</p>
+                    <div class="panel arrow">
+                        <div class="ar-box">
+                            <p class="zl">The ask</p>
+                            <p class="zt">Engagement &amp; retention</p>
+                        </div>
+                        <svg class="ar" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h37m-5-5 5 5-5 5" /></svg>
+                        <div class="ar-box ar-end">
+                            <p class="zl">The real problem</p>
+                            <p class="zt">The work around every booking</p>
+                        </div>
+                    </div>
+                    <p class="but-role">So my role was to bring that work onto the platform.</p>
+                </div>
+                <div class="panel narrow z-zoom">
+                    <div class="zm zm1">
+                        <p class="zl">The ask</p>
+                        <p class="zt">More engagement, longer retention.</p>
+                        <div class="zm zm2">
+                            <p class="zl">Our question</p>
+                            <p class="zt">What makes it hard for nannies to engage?</p>
+                            <div class="zm zm3">
+                                <p class="zl">What we found</p>
+                                <p class="zt">Bookings were supported. The work around them wasn’t.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel narrow z-reframe">
+                    <ol class="rf">
+                        <li>
+                            <p class="zl">The ask</p>
+                            <p class="zt muted">More engagement, longer retention.</p>
+                        </li>
+                        <li>
+                            <p class="zl">Our question</p>
+                            <p class="zt">What makes it hard for nannies to engage?</p>
+                        </li>
+                        <li class="rf-end">
+                            <p class="zl">What we found</p>
+                            <p class="zt">Bookings were supported. The work around them wasn’t.</p>
+                        </li>
+                    </ol>
                 </div>
             </section>
 
             <!-- My role -->
-            <section id="my-role" class="sec gap-16">
+            <section id="needs" class="sec gap-16">
                 <p class="tag">#my-role</p>
-                <h2 class="h">What do nannies really need from this platform?</h2>
+                <h2 class="h">What were nannies actually trying to do?</h2>
                 <p class="body">
-                    Our research uncovered diverse needs, from stronger peer connections to greater control over work opportunities. To move beyond individual feature requests, I
-                    led the team to take a step back by asking: <em>What are nannies fundamentally trying to accomplish through this platform?</em>
+                    I led the team in mapping all the pain points to what the nanny was trying to accomplish when it occurred. We compared where nannies got stuck and how they worked
+                    around those issues, then grouped pain points that interrupted the same goal. Three core flows emerged:
                 </p>
-                <p class="body">
-                    I guided the team in prioritizing pain points based on their relevance to core workflows and project feasibility, then translated them into Jobs to Be Done that
-                    aligned the team around essential user needs and informed our design direction.
-                </p>
-                <div class="panel placeholder">
-                    <p>[Placeholder: visual]</p>
-                </div>
+                <StickyBoard />
                 <NeedsShift rows={needs} labels={["What nannies asked for", "The underlying need", "User goal"]} />
             </section>
         </div>
-
-        <RevealBand
-            id="opportunity"
-            text="How might we create a **more connected and intuitive experience** that **supports nannies throughout their caregiving journey?**"
-        />
 
         <div class="content last">
             <!-- Results -->
@@ -302,8 +340,7 @@ const img = (f: string) => `/images/smn/${f}`
                 <p class="tag">#results</p>
                 <h2 class="h">What we delivered</h2>
                 <p class="body">
-                    Beyond redesigning key nanny workflows, we systematically audited the platform against usability best practices and established a consistent design foundation
-                    with typography styles and reusable UI components, preparing the final designs for developer handoff through Figma Dev Mode.
+                    Beyond redesigning key nanny workflows, we audited the platform for usability issues and established consistent typography, reusable UI components, and documented specifications for developer handoff.
                 </p>
                 <div class="panel quotes">
                     {
@@ -323,26 +360,37 @@ const img = (f: string) => `/images/smn/${f}`
                     }
                 </div>
                 <p class="body">Our work also encouraged the client to look beyond booking efficiency and rethink how the platform could better support and engage caregivers.</p>
+                <!-- Showcase day -->
+                <div class="panel showcase">
+                    <p class="sc-h">HCDE Capstone Showcase Day!</p>
+                    <div class="sc-row">
+                        <figure class="sc sc-wide">
+                            <img src={img("showcase-booth-2.jpg")} loading="lazy" alt="Sophia and three teammates at their Spilt Milk Nannies booth, with the project poster and live demos on screens." />
+                            <figcaption>Presenting our work to students, faculty, and industry professionals.</figcaption>
+                        </figure>
+                        <figure class="sc">
+                            <img src={img("showcase-team.jpg")} loading="lazy" alt="The four designers standing with their sponsor from Spilt Milk Nannies." />
+                            <figcaption>Our team with the project sponsor!</figcaption>
+                        </figure>
+                    </div>
+                </div>
             </section>
 
             <!-- Reflection -->
             <section id="reflection" class="sec reflection">
                 <p class="tag">#reflection</p>
-                <h2 class="h">Seeing the big picture and sweating the details.</h2>
-                <ol class="reflections">
+                <div class="outs-row reflections-row">
                     {
-                        reflections.map((r, i) => (
-                            <li>
-                                <span class="num">{String(i + 1).padStart(2, "0")}</span>
-                                <div>
-                                    <h3>{r.h}</h3>
-                                    <p class="body">{r.p}</p>
-                                </div>
-                            </li>
+                        reflections.map((r) => (
+                            <div class="out">
+                                <p class="ov">{r.h}</p>
+                                <p class="ot">{r.p}</p>
+                            </div>
                         ))
                     }
-                </ol>
+                </div>
             </section>
+
         </div>
     </main>
 </Base>
@@ -404,11 +452,13 @@ const img = (f: string) => `/images/smn/${f}`
     }
 
     /* ---------- Content columns ---------- */
+    /* spacing: ~16px between blocks, ~20px label → headline → text,
+       ~40px before a follow-on headline, ~64px between sections */
     .content {
         display: flex;
         flex-direction: column;
-        gap: 4.5rem;
-        padding: 7.5rem var(--gutter) 7.5rem 24.5rem;
+        gap: 3.3333rem; /* ~64px between sections at 1440 */
+        padding: 1.6667rem var(--gutter) 1.6667rem 24.5rem;
     }
     .content.first {
         padding-top: 6rem;
@@ -417,13 +467,15 @@ const img = (f: string) => `/images/smn/${f}`
         padding-bottom: 2.5rem;
     }
 
-    .sec {
+    .sec,
+    .sec.gap-16 {
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
+        gap: 0.8333rem;
     }
-    .sec.gap-16 {
-        gap: 1rem;
+    .sec > .tag + .h,
+    .sec > .h + .body {
+        margin-top: 0.2083rem;
     }
     .h {
         font: 500 1.1875rem/1.3 var(--serif);
@@ -452,18 +504,18 @@ const img = (f: string) => `/images/smn/${f}`
         flex-direction: column;
         gap: 0.625rem;
     }
+    /* label and items share one size and font; the label is just lighter */
     .info dt {
-        font: 500 1.1875rem/1.2 var(--serif);
-        letter-spacing: -0.2px;
-        color: var(--body);
+        font: 500 15px/1.4 var(--para);
+        color: var(--label);
     }
     .info dd {
         margin: 0;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        font: 400 0.875rem/1.4 var(--sans);
-        color: var(--ink-2);
+        font: 400 15px/1.4 var(--para);
+        color: var(--ink);
     }
 
     /* Cards and panels */
@@ -477,26 +529,27 @@ const img = (f: string) => `/images/smn/${f}`
         background: var(--white);
         border-radius: 4px;
     }
+    /* outcomes: plain numbers, no cards */
     .outcomes {
+        padding: 0;
+    }
+    .ot {
+        font: 400 15px/1.5 var(--sans);
+        color: var(--label);
+    }
+    .outs-row {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-        padding: 0.5rem 0;
+        gap: 2rem;
     }
-    .outcome {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        padding: 1.5rem;
-    }
-    .outcome.reveal {
-        transform: none;
-        transition: opacity 0.5s ease;
-    }
-    .value {
-        font: 500 1.75rem/1.15 var(--serif);
-        letter-spacing: -0.02em;
+    .ov {
+        font: 500 1.0625rem/1.3 var(--sans);
+        letter-spacing: -0.01em;
         color: var(--ink);
+    }
+    .ot {
+        margin-top: 0.25rem;
+        max-width: 15rem;
     }
     .panel {
         position: relative;
@@ -545,11 +598,14 @@ const img = (f: string) => `/images/smn/${f}`
     }
 
     /* Problem */
-    .flow video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1.6;
-        object-fit: cover;
+    .flow {
+        padding: 0.75rem 1.5rem;
+    }
+    .flow :global(.flowmap) {
+        position: relative;
+        z-index: 1;
+        max-width: 34rem;
+        margin: 0 auto;
     }
 
     /* Research */
@@ -573,9 +629,14 @@ const img = (f: string) => `/images/smn/${f}`
         background: #f0f0f0;
         overflow: hidden;
     }
+    /* crop the empty side margins so the mock UI fills more of the card */
+    .preview {
+        aspect-ratio: 2.5;
+    }
     .preview img {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
     }
     .insight-text {
         display: flex;
@@ -584,12 +645,12 @@ const img = (f: string) => `/images/smn/${f}`
         padding: 0 0.5rem;
     }
     .insight h3 {
-        font: 500 0.875rem/1.4 var(--sans);
+        font: 500 14px/1.35 var(--sans);
         letter-spacing: 0.01em;
         color: var(--ink);
     }
     .insight p {
-        font: 400 0.8125rem/1.5 var(--sans);
+        font: 400 13px/1.45 var(--para);
         letter-spacing: 0.01em;
         color: var(--body);
     }
@@ -613,7 +674,7 @@ const img = (f: string) => `/images/smn/${f}`
         justify-content: center;
     }
     .placeholder p {
-        font: 400 0.8125rem/1.4 var(--sans);
+        font: 400 15px/1.4 var(--sans);
         color: var(--label);
     }
 
@@ -709,7 +770,7 @@ const img = (f: string) => `/images/smn/${f}`
             line-height: 1.05;
         }
         .content {
-            padding: 6rem var(--gutter) 6rem 11.5rem;
+            padding: 1.6667rem var(--gutter) 1.6667rem 11.5rem;
         }
         .content.first {
             padding-top: 4rem;
@@ -722,9 +783,6 @@ const img = (f: string) => `/images/smn/${f}`
         }
         .info dd {
             white-space: nowrap;
-        }
-        .value {
-            font-size: 1.625rem;
         }
         .story {
             gap: 2.5rem;
@@ -752,8 +810,8 @@ const img = (f: string) => `/images/smn/${f}`
             height: 18.1875rem;
         }
         .content {
-            gap: 5rem;
-            padding: 5rem 1.25rem;
+            gap: 3rem;
+            padding: 1.5rem 1.25rem;
         }
         .content.first {
             padding-top: 4rem;
@@ -767,12 +825,9 @@ const img = (f: string) => `/images/smn/${f}`
             gap: 1.75rem;
             padding-bottom: 1.5rem;
         }
-        .outcomes {
-            grid-template-columns: 1fr;
-            grid-auto-rows: 1fr;
-        }
-        .value {
-            font-size: 1.75rem;
+        .outs-row {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
         }
         .story {
             gap: 1.125rem;
@@ -824,6 +879,552 @@ const img = (f: string) => `/images/smn/${f}`
             gap: 0.875rem;
             padding: 1.25rem 0;
         }
+    }
+
+    /* Opportunity options */
+    .opp-wrap {
+        gap: 0;
+    }
+    .o {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .o1 {
+        display: flex;
+    }
+    .jwrap {
+        margin-top: 0;
+        padding: 1rem 1.5rem 0.875rem;
+    }
+    /* 1: coverage */
+    .cov {
+        margin-top: 0.75rem;
+        padding: 2.25rem 2rem 1.75rem;
+    }
+    .track {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .track li {
+        position: relative;
+        padding-top: 1.5rem;
+        font: 400 15px/1.3 var(--sans);
+        color: var(--label);
+        text-align: center;
+    }
+    /* the line between steps */
+    .track li::before {
+        content: "";
+        position: absolute;
+        top: 0.3125rem;
+        left: 0;
+        right: 0;
+        border-top: 2px dashed #c9cdd2;
+    }
+    .track li.on::before {
+        border-top: 3px solid #3bb3b8;
+        top: 0.25rem;
+    }
+    .track li:first-child::before {
+        left: 50%;
+    }
+    .track li:last-child::before {
+        right: 50%;
+    }
+    /* the dot on each step */
+    .track li::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 0.75rem;
+        height: 0.75rem;
+        margin-left: -0.375rem;
+        border-radius: 50%;
+        background: var(--paper);
+        box-shadow: inset 0 0 0 2px #c9cdd2;
+    }
+    .track li.on::after {
+        background: #3bb3b8;
+        box-shadow: none;
+    }
+    .track li.on {
+        color: var(--ink);
+    }
+    .cov-legend {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.75rem;
+        font: 400 0.75rem/1 var(--sans);
+        color: var(--body);
+    }
+    .cov-legend .k {
+        width: 1.25rem;
+        border-top: 2px dashed #c9cdd2;
+        margin-left: 0.75rem;
+    }
+    .cov-legend .k:first-child {
+        margin-left: 0;
+    }
+    .cov-legend .k.on {
+        border-top: 3px solid #3bb3b8;
+    }
+    /* 2: phones */
+    .o2 {
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+    }
+    .o2-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .o2-img {
+        flex: 1;
+        border-radius: 4px;
+        overflow: hidden;
+        aspect-ratio: 1.15;
+    }
+    .o2-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+        transform: scale(1.5);
+    }
+    /* 3: voice */
+    .voice {
+        margin: 0.25rem 0 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .voice blockquote {
+        margin: 0;
+        padding: 1rem 1.25rem;
+        max-width: 26rem;
+        background: var(--white);
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .voice blockquote p {
+        font: italic 400 1rem/1.5 var(--serif);
+        color: var(--ink);
+    }
+    .voice figcaption {
+        font: 400 15px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .oq {
+        font: 500 1.375rem/1.3 var(--serif);
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        max-width: 38rem;
+        text-wrap: balance;
+    }
+    /* A */
+    .oa {
+        padding: 3rem 2.5rem;
+        justify-content: center;
+    }
+    /* B */
+    .ob {
+        padding: 0.5rem 0 0.5rem 1.5rem;
+        border-left: 2px solid var(--accent);
+    }
+    /* C */
+    .oc {
+        gap: 1.25rem;
+    }
+    .steps-line {
+        list-style: none;
+        margin: 0.5rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        counter-reset: s;
+    }
+    .steps-line li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font: 400 0.8125rem/1 var(--sans);
+        color: var(--body);
+    }
+    .steps-line li + li::before {
+        content: "";
+        width: 1rem;
+        border-top: 1px solid var(--border);
+    }
+    .steps-line li:nth-child(n + 4) {
+        color: var(--ink);
+    }
+    /* D */
+    .od {
+        position: relative;
+        overflow: hidden;
+        padding: 2.5rem;
+    }
+    .od-edge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 0.5rem;
+        background: url("/images/smn/hero-bg.jpg") center / cover;
+    }
+    .oswitch {
+        position: fixed;
+        z-index: 60;
+        left: 50%;
+        bottom: 1.25rem;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 999px;
+        background: rgba(17, 17, 17, 0.88);
+    }
+    .oswitch a {
+        padding: 0.5rem 0.875rem;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.72);
+        font: 500 0.75rem/1 var(--sans);
+        white-space: nowrap;
+    }
+    @media (max-width: 809.98px) {
+        .oq {
+            font-size: 1.1875rem;
+        }
+        .track {
+            grid-template-columns: repeat(3, 1fr);
+            row-gap: 1.5rem;
+        }
+        .cov {
+            padding: 1.75rem 1rem 1.25rem;
+        }
+        .cov-legend {
+            flex-wrap: wrap;
+        }
+        .o2 {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .oswitch {
+            left: 0.5rem;
+            right: 0.5rem;
+            transform: none;
+            overflow-x: auto;
+        }
+    }
+    .role-label {
+        color: var(--ink);
+        font-weight: 500;
+        margin-right: 0.375rem;
+    }
+    .features .phone-col .tag {
+        align-self: flex-start;
+    }
+
+    /* pivot: narrowing from retention to the workflow */
+    .narrow {
+        display: none;
+        margin: 0.5rem 0;
+        padding: 2rem;
+    }
+    :global(html[data-z="zoom"]) .z-zoom,
+    :global(html[data-z="reframe"]) .z-reframe {
+        display: block;
+    }
+    .zl {
+        font: 400 15px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .zt {
+        margin-top: 0.25rem;
+        font: 500 1.0625rem/1.3 var(--serif);
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+    .zm {
+        position: relative;
+        z-index: 1;
+        border-radius: 4px;
+        padding: 1.125rem 1.25rem 1.25rem;
+    }
+    .zm1 {
+        background: var(--paper);
+        box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .zm1 > .zt,
+    .zm1 > .zl {
+        opacity: 0.75;
+    }
+    .zm2 {
+        margin: 1.25rem 0 0 2.5rem;
+        background: #fff;
+        box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .zm3 {
+        margin: 1.25rem 0 0 2.5rem;
+        background: #e3f4f4;
+        box-shadow: inset 0 0 0 1px #b9e2e3;
+    }
+    .zm3 .zl {
+        color: #237f83;
+    }
+    .zm3 .zt {
+        color: #1d6a6d;
+    }
+    .rf {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1.5rem;
+        position: relative;
+        z-index: 1;
+    }
+    .rf li {
+        position: relative;
+        padding-left: 1.5rem;
+    }
+    .rf li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.25rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--paper);
+        box-shadow: inset 0 0 0 1.5px #b9bec4;
+    }
+    .rf li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 0.25rem;
+        top: 1rem;
+        bottom: -1.25rem;
+        border-left: 1px dashed #c3c7cc;
+    }
+    .rf .muted {
+        color: var(--label);
+    }
+    .rf-end::before {
+        background: #3bb3b8 !important;
+        box-shadow: none !important;
+    }
+    .rf-end .zl {
+        color: #237f83;
+    }
+    @media (max-width: 809.98px) {
+        .narrow {
+            padding: 1.25rem;
+        }
+        .zm2,
+        .zm3 {
+            margin-left: 1rem;
+        }
+    }
+
+    /* option 3: "but" turn in two lines, then one arrow */
+    :global(html[data-z="but"]) .z-but {
+        display: block;
+        padding: 0;
+    }
+    :global(html[data-z="but"]) .pv-h {
+        display: none;
+    }
+    .but-a,
+    .but-b {
+        font: 500 1.375rem/1.3 var(--serif);
+        letter-spacing: -0.015em;
+        max-width: 36rem;
+        text-wrap: balance;
+    }
+    .but-a {
+        color: var(--label);
+    }
+    .but-b {
+        margin-top: 0.25rem;
+        color: var(--ink);
+    }
+    .arrow {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin: 1.75rem 0 1.25rem;
+        padding: 2.5rem 2rem;
+    }
+    .ar-box {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        padding: 1.125rem 1.25rem 1.25rem;
+        border-radius: 4px;
+        background: var(--paper);
+        box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .ar-box .zt {
+        color: var(--label);
+    }
+    .ar-end {
+        background: #e3f4f4;
+        box-shadow: inset 0 0 0 1px #b9e2e3;
+    }
+    .ar-end .zl {
+        color: #237f83;
+    }
+    .ar-end .zt {
+        color: #1d6a6d;
+    }
+    .ar {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        width: 2.5rem;
+        fill: none;
+        stroke: #3bb3b8;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .but-role {
+        font: 400 15px/1.6 var(--para);
+        color: var(--body);
+    }
+    @media (max-width: 809.98px) {
+        .but-a,
+        .but-b {
+            font-size: 1.1875rem;
+        }
+        .arrow {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 1.25rem;
+            gap: 0.75rem;
+        }
+        .ar {
+            align-self: center;
+            transform: rotate(90deg);
+            width: 1.75rem;
+        }
+        .but-role {
+            font-size: 1.0625rem;
+        }
+    }
+
+    /* showcase day photos, in a soft panel */
+    .showcase {
+        margin-top: 0.5rem;
+        padding: 1.75rem 2rem 1.5rem;
+    }
+    .sc-h {
+        margin-bottom: 1.25rem;
+        font: 500 1.0625rem/1.3 var(--serif);
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+    .sc-row {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 1rem;
+    }
+    .sc {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+    }
+    .sc img {
+        width: 100%;
+        height: 13rem;
+        object-fit: cover;
+    }
+    .sc-wide img {
+        object-position: 50% 45%;
+    }
+    .sc figcaption {
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
+    }
+    @media (max-width: 809.98px) {
+        .showcase {
+            padding: 1.25rem;
+        }
+        .sc-row {
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+        .sc img {
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+        .sc figcaption {
+            font-size: 1rem;
+        }
+    }
+
+    /* a heading that continues the previous one ("…but") */
+    .h.cont {
+        margin-top: 0.875rem;
+    }
+
+    /* opportunity: "what if" headline, then the HMW in a soft panel, with the journey filling in under it */
+    .opp-h {
+        max-width: 40rem;
+        text-wrap: balance;
+    }
+    .opp-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.75rem;
+        padding: 2.25rem 1.75rem 1.75rem;
+    }
+    .opp-q {
+        position: relative;
+        z-index: 1;
+        max-width: 30rem;
+        text-align: center;
+        font: 400 17px/1.45 var(--sans);
+        color: var(--ink);
+        text-wrap: balance;
+    }
+    .opp-journey {
+        position: relative;
+        z-index: 1;
+        align-self: stretch;
+    }
+    @media (max-width: 809.98px) {
+        .opp-panel {
+            padding: 1.75rem 1.25rem 1.25rem;
+        }
+        .opp-q {
+            font-size: 16px;
+        }
+    }
+
+    .matrix-wrap {
+        padding: 1.75rem 2rem 1.25rem;
+    }
+
+    /* reflections laid out like the outcomes; longer text gets wider columns */
+    .reflections-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .reflections-row .ot {
+        max-width: 24rem;
     }
 </style>
 

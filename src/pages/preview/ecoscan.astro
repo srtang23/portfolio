@@ -120,16 +120,53 @@ const reflections = [
                     We looked at the information shoppers struggle with in the aisle: organic standards, “natural” claims, water use, carbon footprint, feed quality, local
                     sourcing, and animal welfare. Three challenges stood out:
                 </p>
-                <div class="outs-row">
-                    {
-                        challenges.map((c, i) => (
-                            <div>
-                                <p class="cnum">0{i + 1}</p>
-                                <p class="ov">{c.h}</p>
-                                <p class="ot">{c.p}</p>
-                            </div>
-                        ))
-                    }
+                <div class="goals">
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Misleading labels</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <path class="tagf" d="M58 62 h62 l34 38 l-34 38 h-62 a8 8 0 0 1 -8 -8 v-60 a8 8 0 0 1 8 -8 z" />
+                                <circle class="hole" cx="128" cy="100" r="6" />
+                                <rect class="ln" x="66" y="84" width="38" height="7" rx="3.5" />
+                                <rect class="ln" x="66" y="98" width="28" height="7" rx="3.5" />
+                                <rect class="ln" x="66" y="112" width="34" height="7" rx="3.5" />
+                                <circle class="qb" cx="148" cy="62" r="17" />
+                                <path class="qm" d="M142.5 57.5 a5.5 5.5 0 1 1 8 4.9 c-1.6 .8 -2.5 2 -2.5 3.6 v1" />
+                                <circle class="qd" cx="148" cy="72.5" r="2" />
+                            </svg>
+                        </div>
+                        <p class="goal-t">Claims like “natural” and “cage-free” sound reassuring but say little about how food is made.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Information gaps</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect class="blk" x="50" y="56" width="46" height="40" rx="5" />
+                                <rect class="gap" x="104" y="56" width="46" height="40" rx="5" />
+                                <rect class="gap" x="50" y="104" width="46" height="40" rx="5" />
+                                <rect class="blk hi" x="104" y="104" width="46" height="40" rx="5" />
+                            </svg>
+                        </div>
+                        <p class="goal-t">Packaging rarely lets shoppers compare impact, sourcing, or animal welfare in the aisle.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Food literacy</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect class="ln" x="48" y="60" width="104" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="72" width="92" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="84" width="104" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="96" width="80" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="108" width="100" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="120" width="88" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="132" width="104" height="5" rx="2.5" />
+                                <rect class="ln" x="48" y="144" width="64" height="5" rx="2.5" />
+                                <circle class="lens" cx="124" cy="112" r="22" />
+                                <path class="handle" d="M140 128 l16 16" />
+                            </svg>
+                        </div>
+                        <p class="goal-t">Even accurate information is too dense to act on in a quick shelf decision.</p>
+                    </div>
                 </div>
                 <p class="callout"><span class="role-label">Opportunity</span>Simplify the information without assuming every shopper has the same priorities.</p>
             </section>
@@ -297,6 +334,74 @@ const reflections = [
         margin-right: 0.5rem;
     }
 
+    /* research: challenge cards, like the P&G goal cards */
+    .goals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 0.4167rem;
+    }
+    .goal-art {
+        aspect-ratio: 1;
+        margin-bottom: 0.875rem;
+    }
+    .goal-art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .goal-t {
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .tagf {
+        fill: #d9d6ce;
+    }
+    .hole {
+        fill: #f4f3ef;
+    }
+    .ln {
+        fill: #c9c5bb;
+    }
+    .goal-art .tagf ~ .ln {
+        fill: #f4f3ef;
+    }
+    .qb {
+        fill: var(--accent);
+    }
+    .qm {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .qd {
+        fill: #fff;
+    }
+    .blk {
+        fill: #d9d6ce;
+    }
+    .blk.hi {
+        fill: var(--accent);
+    }
+    .gap {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+    }
+    .lens {
+        fill: rgba(219, 225, 251, 0.7);
+        stroke: var(--accent);
+        stroke-width: 4.5;
+    }
+    .handle {
+        stroke: var(--accent);
+        stroke-width: 6;
+        stroke-linecap: round;
+    }
+
     /* design system */
     .ds {
         display: grid;
@@ -381,6 +486,7 @@ const reflections = [
         .steps-panel,
         .outs-row,
         .outs-row.two,
+        .goals,
         .ds {
             grid-template-columns: 1fr;
         }

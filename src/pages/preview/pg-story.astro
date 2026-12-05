@@ -84,18 +84,21 @@ const reflections = [
             <!-- Process: the research and design rounds, as plain numbers -->
             <section id="process" class="sec">
                 <p class="tag">#process</p>
-                <div class="outs-row nums">
-                    <div>
-                        <p class="ov">8</p>
-                        <p class="ot">in-home contextual visits</p>
+                <div class="frame steps-panel">
+                    <div class="pstep">
+                        <p class="pnum">8</p>
+                        <p class="ptitle">In-home contextual visits</p>
+                        <p class="pdesc">Uncover everyday consumer behaviors and unmet needs.</p>
                     </div>
-                    <div>
-                        <p class="ov">2</p>
-                        <p class="ot">rounds of on-site sessions</p>
+                    <div class="pstep">
+                        <p class="pnum">2</p>
+                        <p class="ptitle">Rounds of on-site evaluation</p>
+                        <p class="pdesc">Validate assumptions and explore consumer preferences and tradeoffs.</p>
                     </div>
-                    <div>
-                        <p class="ov">3</p>
-                        <p class="ot">rounds of design review</p>
+                    <div class="pstep">
+                        <p class="pnum">3</p>
+                        <p class="ptitle">Rounds of design reviews</p>
+                        <p class="pdesc">Refine design directions and assess technical feasibility.</p>
                     </div>
                 </div>
             </section>
@@ -468,14 +471,41 @@ const reflections = [
         color: var(--label);
     }
 
-    /* process numbers, sized like the SMN outcomes */
-    .nums .ov {
-        font: 500 1.0625rem/1.3 var(--sans);
-        letter-spacing: -0.01em;
+    /* process: three rounds in one framed strip */
+    .steps-panel {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--white);
     }
-    .nums .ot {
-        font-size: 15px;
-        max-width: 15rem;
+    .pstep {
+        padding: 1.25rem 1.375rem 1.375rem;
+    }
+    .pstep + .pstep {
+        border-left: 1px solid var(--border);
+    }
+    .pnum {
+        font: 500 2rem/1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--accent);
+    }
+    .ptitle {
+        margin-top: 0.875rem;
+        font: 500 15px/1.4 var(--sans);
+        color: var(--ink);
+    }
+    .pdesc {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+    @media (max-width: 809.98px) {
+        .steps-panel {
+            grid-template-columns: 1fr;
+        }
+        .pstep + .pstep {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+        }
     }
 
     /* placeholder visuals */

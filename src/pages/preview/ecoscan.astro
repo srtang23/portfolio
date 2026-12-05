@@ -11,8 +11,6 @@ const sections = [
     { id: "overview", label: "Overview" },
     { id: "approach", label: "Approach" },
     { id: "problem", label: "Problem" },
-    { id: "process", label: "Process" },
-    { id: "design-system", label: "Design system" },
     { id: "solution", label: "Solution" },
     { id: "reflection", label: "Reflection" },
 ]
@@ -42,12 +40,18 @@ const features = [
     {
         h: "Turn personal values into a preference model.",
         p: "During onboarding, shoppers pick the concerns they care about, such as carbon footprint, animal welfare, or local sourcing, and collect them into a simple profile that shapes every result.",
-        ph: "[Visual: onboarding and preference selection]",
+        img: "/images/ecoscan/onboarding.jpg",
+        w: 2400,
+        hgt: 600,
+        alt: "Onboarding screens: picking three sustainability concerns, which then drop into a jar that becomes the shopper’s profile.",
     },
     {
         h: "Scan a product, then see why it fits.",
         p: "A scan opens a summary that leads with how the product matches the shopper’s profile. Impact metrics, sourcing, and farm details sit one layer down for anyone who wants to dig in.",
-        ph: "[Visual: scan and product detail screens]",
+        img: "/images/ecoscan/scan.jpg",
+        w: 2400,
+        hgt: 899,
+        alt: "Scanning a product’s QR code, the product summary matched to the shopper’s values, impact metrics, and profiles of the farmers who produced it.",
     },
 ]
 
@@ -68,7 +72,7 @@ const reflections = [
                 <h1>EcoScan<br />Food Transparency App</h1>
             </div>
             <div class="hero-window eco-window">
-                <div class="panel ph eco-hero-ph"><p>[Hero: app screens]</p></div>
+                <img class="eco-hero-img" src="/images/ecoscan/hero.jpg" width="2400" height="1037" alt="EcoScan screens: onboarding, the preference jar, a profile, QR scanning, a product summary, and a farmer profile." fetchpriority="high" />
             </div>
         </header>
 
@@ -183,58 +187,20 @@ const reflections = [
                 <p class="callout"><span class="role-label">Opportunity</span>Simplify the information without assuming every shopper has the same priorities.</p>
             </section>
 
-            <section id="process" class="sec">
-                <p class="tag">#process</p>
-                <div class="frame steps-panel">
-                    {
-                        steps.map((s) => (
-                            <div class="pstep">
-                                <p class="pnum">{s.n}</p>
-                                <p class="ptitle">{s.t}</p>
-                                <p class="pdesc">{s.d}</p>
-                            </div>
-                        ))
-                    }
-                </div>
-            </section>
 
-            <section id="design-system" class="sec">
-                <p class="tag">#design-system</p>
-                <h2 class="h">A calm visual system to make dense information approachable.</h2>
-                <p class="body">Rounded type, muted greens, and a concentric scan mark keep the product clear without feeling clinical.</p>
-                <div class="ds">
-                    <div class="panel ds-type">
-                        <p class="goal-label">Typeface</p>
-                        <p class="aa">Aa</p>
-                        <p class="ds-name">Jost</p>
-                    </div>
-                    <div class="panel ds-colors">
-                        <p class="goal-label">Color</p>
-                        <div class="swatches">
-                            {
-                                palette.map((c) => (
-                                    <div class="sw">
-                                        <span style={`background:${c}`} />
-                                        <p>{c}</p>
-                                    </div>
-                                ))
-                            }
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <section id="solution" class="sec">
                 <p class="tag">#solution</p>
                 <h2 class="h">One flow that connects what shoppers care about with what they scan.</h2>
                 <p class="body">Personal priorities drive each result, so the preferences set at onboarding carry through to every product a shopper scans.</p>
-                <div class="panel ph"><p>[Visual: end-to-end app flow]</p></div>
                 {
                     features.map((f) => (
                         <Fragment>
                             <h3 class="fh">{f.h}</h3>
                             <p class="body">{f.p}</p>
-                            <div class="panel ph"><p>{f.ph}</p></div>
+                            <figure class="frame shot">
+                                <img src={f.img} width={f.w} height={f.hgt} loading="lazy" alt={f.alt} />
+                            </figure>
                         </Fragment>
                     ))
                 }
@@ -285,13 +251,24 @@ const reflections = [
 
     /* hero */
     .hero .eco-window {
-        width: 40rem;
+        width: 46rem;
         max-width: 84%;
-        height: 22rem;
+        height: auto;
         display: block;
     }
-    .eco-hero-ph {
-        height: 100%;
+    .eco-hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+    }
+    .shot {
+        margin: 0.4167rem 0 0;
+    }
+    .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
     }
 
     /* process strip */
@@ -555,7 +532,7 @@ const reflections = [
         }
         .hero .eco-window {
             max-width: 88%;
-            height: 13.125rem;
+            height: auto;
         }
     }
 </style>

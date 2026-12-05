@@ -191,12 +191,10 @@ const reflections = [
 
             <section id="solution" class="sec">
                 <p class="tag">#solution</p>
-                <h2 class="h">One flow that connects what shoppers care about with what they scan.</h2>
-                <p class="body">Personal priorities drive each result, so the preferences set at onboarding carry through to every product a shopper scans.</p>
                 {
                     features.map((f) => (
                         <Fragment>
-                            <h3 class="fh">{f.h}</h3>
+                            <h3 class="h">{f.h}</h3>
                             <p class="body">{f.p}</p>
                             <figure class="frame shot">
                                 <img src={f.img} width={f.w} height={f.hgt} loading="lazy" alt={f.alt} />
@@ -498,10 +496,8 @@ const reflections = [
     }
 
     /* solution features */
-    .fh {
+    main.case .shot + .h {
         margin-top: 1.25rem;
-        font: 500 1.0625rem/1.35 var(--sans);
-        color: var(--ink);
     }
 
     /* placeholder visuals */

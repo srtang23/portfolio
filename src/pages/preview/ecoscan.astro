@@ -1,0 +1,396 @@
+---
+// EcoScan case study preview (noindex). Same structure and styles as the P&G page.
+// Text in [square brackets] is a placeholder still to be written; dashed panels mark visuals.
+import Base from "../../layouts/Base.astro"
+import "../../styles/case-mobile.css"
+import "../../styles/case-enter.css"
+import CaseNav from "../../components/CaseNav.astro"
+import "../../styles/case.css"
+
+const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "process", label: "Process" },
+    { id: "research", label: "Research" },
+    { id: "design-system", label: "Design system" },
+    { id: "solution", label: "Solution" },
+    { id: "reflection", label: "Reflection" },
+]
+
+const info = [
+    { h: "My Role", items: ["[Your role]"] },
+    { h: "Team", items: ["4 Designers"] },
+    { h: "Timeline", items: ["Jan 2024", "(10-hour hackathon)"] },
+    { h: "Skills", items: ["UX Research", "Mobile Flow Design", "Rapid Prototyping"] },
+]
+
+const steps = [
+    { n: "9 AM", t: "Research", d: "Mapped where label claims get confusing and where shoppers stall." },
+    { n: "Midday", t: "Design", d: "Shaped the preference model, scan flow, and result hierarchy." },
+    { n: "7 PM", t: "Prototype + pitch", d: "Built the interactive flow and pitched it to the judges." },
+]
+
+const challenges = [
+    { h: "Misleading labels", p: "Claims like “natural” and “cage-free” sound reassuring but say little about how food is made." },
+    { h: "Information gaps", p: "Packaging rarely lets shoppers compare impact, sourcing, or animal welfare in the aisle." },
+    { h: "Food literacy", p: "Even accurate information is too dense to act on in a quick shelf decision." },
+]
+
+const palette = ["#CCDFDD", "#88BCB6", "#5BA59C", "#487771", "#2D4F45"]
+
+const features = [
+    {
+        h: "Turn personal values into a preference model.",
+        p: "During onboarding, shoppers pick the concerns they care about, such as carbon footprint, animal welfare, or local sourcing, and collect them into a simple profile that shapes every result.",
+        ph: "[Visual: onboarding and preference selection]",
+    },
+    {
+        h: "Scan a product, then see why it fits.",
+        p: "A scan opens a summary that leads with how the product matches the shopper’s profile. Impact metrics, sourcing, and farm details sit one layer down for anyone who wants to dig in.",
+        ph: "[Visual: scan and product detail screens]",
+    },
+]
+
+const reflections = [
+    { h: "[Reflection headline]", p: "[One or two sentences on what you learned designing in a 10-hour sprint.]" },
+    { h: "[Next step]", p: "[e.g. testing whether shoppers trust the scan results and feel helped rather than judged.]" },
+]
+---
+
+<Base nav="case" noindex title="EcoScan — Sophia Tang" description="A scan-based mobile concept that turns confusing food labels into personalized sustainability guidance.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap" />
+    <CaseNav sections={sections} />
+
+    <main class="case" style="--hero-bg: linear-gradient(#ccdfdd, #ccdfdd)">
+        <header id="introduction" class="hero">
+            <div class="grain" aria-hidden="true"></div>
+            <div class="title-area">
+                <h1>EcoScan<br />Food Transparency App</h1>
+            </div>
+            <div class="hero-window eco-window">
+                <div class="panel ph eco-hero-ph"><p>[Hero: app screens]</p></div>
+            </div>
+        </header>
+
+        <div class="content first">
+            <dl class="info">
+                {
+                    info.map((col) => (
+                        <div class="info-col">
+                            <dt>{col.h}</dt>
+                            <dd>
+                                {col.items.map((t) => (
+                                    <span>{t}</span>
+                                ))}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <section id="overview" class="sec">
+                <p class="tag">#overview</p>
+                <h2 class="h">Helping grocery shoppers see past vague labels and choose food that matches what they care about.</h2>
+                <p class="body">
+                    Shoppers want to buy sustainably, but packaging leans on broad claims like “natural” or “eco-friendly” without the context to compare products. At the UW
+                    WINFO Hackathon, our team of four designed EcoScan, a mobile concept that lets shoppers scan a product, understand its claims, and compare options against
+                    their own priorities.
+                </p>
+                <div class="panel ph"><p>[Visual: team photo or pitch deck overview]</p></div>
+            </section>
+
+            <section id="process" class="sec">
+                <p class="tag">#process</p>
+                <div class="frame steps-panel">
+                    {
+                        steps.map((s) => (
+                            <div class="pstep">
+                                <p class="pnum">{s.n}</p>
+                                <p class="ptitle">{s.t}</p>
+                                <p class="pdesc">{s.d}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <section id="research" class="sec">
+                <p class="tag">#research</p>
+                <h2 class="h">Why is it so hard to shop sustainably at the shelf?</h2>
+                <p class="body">
+                    We looked at the information shoppers struggle with in the aisle: organic standards, “natural” claims, water use, carbon footprint, feed quality, local
+                    sourcing, and animal welfare. Three challenges stood out:
+                </p>
+                <div class="outs-row">
+                    {
+                        challenges.map((c, i) => (
+                            <div>
+                                <p class="cnum">0{i + 1}</p>
+                                <p class="ov">{c.h}</p>
+                                <p class="ot">{c.p}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+                <p class="callout"><span class="role-label">Opportunity</span>Simplify the information without assuming every shopper has the same priorities.</p>
+            </section>
+
+            <section id="design-system" class="sec">
+                <p class="tag">#design-system</p>
+                <h2 class="h">A calm visual system to make dense information approachable.</h2>
+                <p class="body">Rounded type, muted greens, and a concentric scan mark keep the product clear without feeling clinical.</p>
+                <div class="ds">
+                    <div class="panel ds-type">
+                        <p class="goal-label">Typeface</p>
+                        <p class="aa">Aa</p>
+                        <p class="ds-name">Jost</p>
+                    </div>
+                    <div class="panel ds-colors">
+                        <p class="goal-label">Color</p>
+                        <div class="swatches">
+                            {
+                                palette.map((c) => (
+                                    <div class="sw">
+                                        <span style={`background:${c}`} />
+                                        <p>{c}</p>
+                                    </div>
+                                ))
+                            }
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="solution" class="sec">
+                <p class="tag">#solution</p>
+                <h2 class="h">One flow that connects what shoppers care about with what they scan.</h2>
+                <p class="body">Personal priorities drive each result, so the preferences set at onboarding carry through to every product a shopper scans.</p>
+                <div class="panel ph"><p>[Visual: end-to-end app flow]</p></div>
+                {
+                    features.map((f) => (
+                        <Fragment>
+                            <h3 class="fh">{f.h}</h3>
+                            <p class="body">{f.p}</p>
+                            <div class="panel ph"><p>{f.ph}</p></div>
+                        </Fragment>
+                    ))
+                }
+            </section>
+
+            <section id="reflection" class="sec">
+                <p class="tag">#reflection</p>
+                <div class="outs-row two">
+                    {
+                        reflections.map((r) => (
+                            <div>
+                                <p class="ov">{r.h}</p>
+                                <p class="ot">{r.p}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+        </div>
+    </main>
+</Base>
+
+<style>
+    main.case .content {
+        gap: 3.3333rem;
+        padding-top: 1.6667rem;
+        padding-bottom: 1.6667rem;
+    }
+    main.case .content.first {
+        padding-top: 6rem;
+        padding-bottom: 7.5rem;
+    }
+    main.case .sec {
+        gap: 0.8333rem;
+    }
+    main.case .sec > .tag + .h,
+    main.case .sec > .h + .body {
+        margin-top: 0.2083rem;
+    }
+    main.case .info dt {
+        font: 500 15px/1.4 var(--para);
+        color: var(--label);
+    }
+    main.case .info dd {
+        font: 400 15px/1.4 var(--para);
+        color: var(--ink);
+    }
+
+    /* hero */
+    .hero .eco-window {
+        width: 40rem;
+        max-width: 84%;
+        height: 22rem;
+        display: block;
+    }
+    .eco-hero-ph {
+        height: 100%;
+    }
+
+    /* process strip */
+    .steps-panel {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--white);
+    }
+    .pstep {
+        padding: 1.25rem 1.375rem 1.375rem;
+    }
+    .pstep + .pstep {
+        border-left: 1px solid var(--border);
+    }
+    .pnum {
+        font: 500 2rem/1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--accent);
+    }
+    .ptitle {
+        margin-top: 0.875rem;
+        font: 500 15px/1.4 var(--sans);
+        color: var(--ink);
+    }
+    .pdesc {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+
+    /* rows of short headline + text */
+    .outs-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 0.4167rem;
+    }
+    .outs-row.two {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cnum {
+        margin-bottom: 0.5rem;
+        font: 500 13px/1 var(--sans);
+        color: var(--accent);
+    }
+    .ov {
+        font: 500 0.9375rem/1.3 var(--sans);
+        color: var(--ink);
+    }
+    .ot {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+    .callout {
+        margin-top: 0.4167rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--white);
+        font: 400 14px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .role-label {
+        color: var(--ink);
+        font-weight: 500;
+        margin-right: 0.5rem;
+    }
+
+    /* design system */
+    .ds {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem;
+        margin-top: 0.4167rem;
+    }
+    .ds .panel {
+        min-height: 15rem;
+    }
+    .goal-label {
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+        z-index: 1;
+        font: 500 13px/1 var(--sans);
+        color: var(--ink);
+    }
+    .ds-type {
+        display: grid;
+        place-content: center;
+        text-align: center;
+    }
+    .aa {
+        position: relative;
+        z-index: 1;
+        font: 400 4.5rem/1 "Jost", var(--sans);
+        color: var(--ink);
+    }
+    .ds-name {
+        position: relative;
+        z-index: 1;
+        margin-top: 0.5rem;
+        font: 400 13px/1 var(--sans);
+        color: var(--label);
+    }
+    .ds-colors {
+        display: grid;
+        align-items: end;
+        padding: 3rem 0.875rem 0.875rem;
+    }
+    .swatches {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.5rem;
+    }
+    .sw span {
+        display: block;
+        aspect-ratio: 1;
+        border-radius: 4px;
+    }
+    .sw p {
+        margin-top: 0.375rem;
+        font: 400 12px/1 var(--sans);
+        color: var(--label);
+    }
+
+    /* solution features */
+    .fh {
+        margin-top: 1.25rem;
+        font: 500 1.0625rem/1.35 var(--sans);
+        color: var(--ink);
+    }
+
+    /* placeholder visuals */
+    .panel.ph {
+        display: grid;
+        place-items: center;
+        min-height: 16rem;
+        border-style: dashed;
+    }
+    .ph p {
+        position: relative;
+        z-index: 1;
+        font: 400 14px/1.4 var(--sans);
+        color: var(--label);
+    }
+
+    @media (max-width: 809.98px) {
+        .steps-panel,
+        .outs-row,
+        .outs-row.two,
+        .ds {
+            grid-template-columns: 1fr;
+        }
+        .pstep + .pstep {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+        }
+        .hero .eco-window {
+            max-width: 88%;
+            height: 13.125rem;
+        }
+    }
+</style>

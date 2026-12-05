@@ -72,25 +72,25 @@ export const projects: Project[] = [
         tagline: "Scattered thoughts into next steps",
     },
     {
-        slug: "turtlup",
-        locked: true,
-        href: "/work/turtlup",
-        title: "TurtlUp",
-        blurb: "A posture-sensing wearable and web app that turns unconscious slouching into gentle, real-time awareness.",
-        image: "/images/card-turtlup.jpg",
-        alt: "The TurtlUp web app on a laptop, showing posture statistics",
-        tags: ["UX engineering", "Web app", "Wearable"],
-        outcome: "Real-time posture feedback you can tune",
-        subtitle: "TurtlUp, a posture-sensing wearable",
-        meta: "Hardware 2025",
-        descriptor: "TurtlUp Posture Wearable",
-        tagline: "Real-time posture feedback",
-        year: "2025",
+        slug: "ecoscan",
+        locked: true, // preview only for now: /preview/ecoscan
+        href: "/work/ecoscan",
+        title: "EcoScan",
+        blurb: "A scan-based mobile concept that turns confusing food labels into personalized sustainability guidance.",
+        image: "/images/card-ecoscan.jpg",
+        alt: "A concentric scan mark inside viewfinder corners, in soft greens",
+        tags: ["Mobile UX", "Hackathon", "Rapid prototyping"],
+        outcome: "Personalized guidance from a single scan",
+        subtitle: "EcoScan, a food transparency app concept",
+        meta: "Hackathon 2024",
+        descriptor: "EcoScan Food Transparency App",
+        tagline: "Food Transparency App",
+        year: "2024",
     },
 ]
 
 // Order on the Work page (Home uses the array order above).
-export const workOrder = ["pg", "smn", "scribble", "turtlup"]
+export const workOrder = ["pg", "smn", "scribble", "ecoscan"]
 
 export const links = {
     resume: "https://drive.google.com/file/d/1QOjQgCnON-LXrwcXECyTWqXfQvppSQKT/view?usp=sharing",

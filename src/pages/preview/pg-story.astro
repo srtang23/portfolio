@@ -9,6 +9,7 @@ import "../../styles/case.css"
 
 const sections = [
     { id: "overview", label: "Overview" },
+    { id: "process", label: "Process" },
     { id: "empathize", label: "Empathize" },
     { id: "define", label: "Define" },
     { id: "alignment", label: "Stakeholder alignment" },
@@ -78,6 +79,25 @@ const reflections = [
                 <figure class="frame ov-photo">
                     <img src="/images/pg/team.jpg" width="1600" height="1067" loading="lazy" alt="Sophia with the three other designers on the team." />
                 </figure>
+            </section>
+
+            <!-- Process: the research and design rounds, as plain numbers -->
+            <section id="process" class="sec">
+                <p class="tag">#process</p>
+                <div class="outs-row nums">
+                    <div>
+                        <p class="ov">8</p>
+                        <p class="ot">in-home contextual visits</p>
+                    </div>
+                    <div>
+                        <p class="ov">2</p>
+                        <p class="ot">rounds of on-site sessions</p>
+                    </div>
+                    <div>
+                        <p class="ov">3</p>
+                        <p class="ot">rounds of design review</p>
+                    </div>
+                </div>
             </section>
 
             <!-- Empathize: in-home contextual visits -->
@@ -446,6 +466,16 @@ const reflections = [
         margin-top: 0.25rem;
         font: 400 14px/1.5 var(--sans);
         color: var(--label);
+    }
+
+    /* process numbers, sized like the SMN outcomes */
+    .nums .ov {
+        font: 500 1.0625rem/1.3 var(--sans);
+        letter-spacing: -0.01em;
+    }
+    .nums .ot {
+        font-size: 15px;
+        max-width: 15rem;
     }
 
     /* placeholder visuals */

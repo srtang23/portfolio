@@ -53,7 +53,8 @@ export const projects: Project[] = [
         subtitle: "Procter & Gamble, product innovation",
         meta: "Research",
         descriptor: "P&G Air Care Innovation",
-        tagline: "New opportunities for air care",
+        tagline: "Air Care Innovation",
+        year: "2026",
     },
     {
         slug: "scribble",

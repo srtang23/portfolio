@@ -50,6 +50,15 @@ const features = [
     },
 ]
 
+// overview visual: many scattered values (dots) narrowing to one answer
+const dots = Array.from({ length: 64 }, (_, i) => {
+    const rnd = (k: number) => {
+        const v = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453
+        return v - Math.floor(v)
+    }
+    return { x: 20 + rnd(1) * 250, y: 14 + rnd(2) * 132, r: 2.4 + rnd(3) * 2.8 }
+})
+
 const reflections = [
     { h: "[Reflection headline]", p: "[One or two sentences on what you learned designing in a 10-hour sprint.]" },
     { h: "[Next step]", p: "[e.g. testing whether shoppers trust the scan results and feel helped rather than judged.]" },
@@ -95,7 +104,22 @@ const reflections = [
                     WINFO Hackathon, our team of four designed EcoScan, a mobile concept that lets shoppers scan a product, understand its claims, and compare options against
                     their own priorities.
                 </p>
-                <div class="panel ph"><p>[Visual: team photo or pitch deck overview]</p></div>
+                <div class="panel brief">
+                    <div class="bcol">
+                        <p class="goal-label">The brief</p>
+                        <p class="bq">Infinite possibilities, infinite solutions.</p>
+                    </div>
+                    <div class="bcol">
+                        <p class="goal-label">Our interpretation</p>
+                        <p class="bq">Sustainability means something different to everyone. EcoScan turns infinite personal values into one right answer at the shelf: <em>yours.</em></p>
+                    </div>
+                    <svg class="bviz" viewBox="0 0 600 160" aria-hidden="true">
+                        {dots.map((d) => <line class="bl" x1={d.x} y1={d.y} x2="452" y2="80" />)}
+                        {dots.map((d) => <circle class="bd" cx={d.x} cy={d.y} r={d.r} />)}
+                        <circle class="bring" cx="452" cy="80" r="22" />
+                        <circle class="bme" cx="452" cy="80" r="11" />
+                    </svg>
+                </div>
             </section>
 
             <section id="process" class="sec">
@@ -334,6 +358,54 @@ const reflections = [
         margin-right: 0.5rem;
     }
 
+    /* overview: the brief and how we read it */
+    .brief {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 2rem 3rem;
+        padding: 2rem 2rem 1.5rem;
+        margin-top: 0.4167rem;
+    }
+    .bcol {
+        position: static;
+        z-index: 1;
+    }
+    .brief .goal-label {
+        position: static;
+        margin-bottom: 0.875rem;
+        color: var(--label);
+    }
+    .bq {
+        position: relative;
+        z-index: 1;
+        font: 400 1.25rem/1.4 var(--serif);
+        color: var(--ink);
+    }
+    .bq em {
+        color: var(--accent);
+    }
+    .bviz {
+        grid-column: 1 / -1;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: auto;
+    }
+    .bl {
+        stroke: #d9d6ce;
+        stroke-width: 0.6;
+    }
+    .bd {
+        fill: #c9c5bb;
+    }
+    .bring {
+        fill: #dbe1fb;
+    }
+    .bme {
+        fill: var(--accent);
+    }
+
     /* research: challenge cards, like the P&G goal cards */
     .goals {
         display: grid;
@@ -487,6 +559,7 @@ const reflections = [
         .outs-row,
         .outs-row.two,
         .goals,
+        .brief,
         .ds {
             grid-template-columns: 1fr;
         }

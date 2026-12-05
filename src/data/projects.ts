@@ -43,7 +43,6 @@ export const projects: Project[] = [
     },
     {
         slug: "pg",
-        locked: true,
         href: "/work/pg",
         title: "Procter & Gamble",
         blurb: "Design research and strategy to uncover new opportunities for product innovation.",

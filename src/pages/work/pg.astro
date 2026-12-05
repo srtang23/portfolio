@@ -1,18 +1,594 @@
 ---
-// This case study is hidden for now: send anyone with an old link to the project grid.
-// The case study itself is kept in _pg.astro.txt; rename it back to pg.astro to restore it.
+// P&G case study (live copy of /preview/pg-story). Story-first flow, like Spilt Milk Nannies.
+// Text in [square brackets] is a placeholder still to be written; dashed panels mark visuals.
+import Base from "../../layouts/Base.astro"
+import "../../styles/case-mobile.css"
+import "../../styles/case-enter.css"
+import CaseNav from "../../components/CaseNav.astro"
+import "../../styles/case.css"
+
+const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "process", label: "Process" },
+    { id: "empathize", label: "Empathize" },
+    { id: "define", label: "Define" },
+    { id: "alignment", label: "Stakeholder alignment" },
+    { id: "iterate", label: "Iterate" },
+    { id: "final-solution", label: "Final solution" },
+    { id: "reflection", label: "Reflection" },
+]
+
+const info = [
+    { h: "My Role", items: ["Design Research Lead", "Design Strategist"] },
+    { h: "Team", items: ["4 Designers"] },
+    { h: "Timeline", items: ["Sep – Dec 2026", "(4 months)"] },
+    { h: "Skills", items: ["Consumer Research", "Insight Synthesis", "Design Strategy"] },
+]
+const reflections = [
+    {
+        h: "Design with scalability in mind from the start.",
+        p: "Understanding production methods, material choices, and technical constraints can help guide design decisions before investing too heavily in a concept that may be difficult to bring to market.",
+    },
+    {
+        h: "Prototype with a purpose.",
+        p: "Being intentional about what each prototype is designed to test helps reduce uncertainty and make more informed design decisions.",
+    },
+]
 ---
 
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <title>Sophia Tang</title>
-        <meta name="robots" content="noindex" />
-        <meta http-equiv="refresh" content="0; url=/#selected-work" />
-        <script is:inline>location.replace("/#selected-work")</script>
-    </head>
-    <body>
-        <a href="/#selected-work">See my work</a>
-    </body>
-</html>
+<Base nav="case" title="Procter & Gamble — Sophia Tang" description="Generative research and physical prototyping to find opportunities for innovation in P&G's air care space.">
+    <CaseNav sections={sections} />
+
+    <main class="case" style="--hero-bg: url('/images/pg/hero-bg.jpg')">
+        <header id="introduction" class="hero">
+            <div class="grain" aria-hidden="true"></div>
+            <div class="title-area">
+                <h1>Procter &amp; Gamble<br />Air Care Innovation</h1>
+            </div>
+            <div class="hero-window pg-window">
+                <img class="pg-hero-img" src="/images/pg/hero.png" alt="The P&G logo above a row of P&G products" width="1536" height="1024" fetchpriority="high" />
+            </div>
+        </header>
+
+        <div class="content first">
+            <dl class="info">
+                {
+                    info.map((col) => (
+                        <div class="info-col">
+                            <dt>{col.h}</dt>
+                            <dd>
+                                {col.items.map((t) => (
+                                    <span>{t}</span>
+                                ))}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <!-- Overview: what the company/brief is, what we did, my role -->
+            <section id="overview" class="sec">
+                <p class="tag">#overview</p>
+                <h2 class="h">Leveraging generative research and physical prototyping to find opportunities for innovation in the air care space.</h2>
+                <p class="nda"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg><span>Due to NDA restrictions, confidential project details have been omitted, and images have been intentionally blurred.</span></p>
+                <figure class="frame ov-photo">
+                    <img src="/images/pg/team.jpg" width="1600" height="1067" loading="lazy" alt="Sophia with the three other designers on the team." />
+                </figure>
+            </section>
+
+            <!-- Process: the research and design rounds, as plain numbers -->
+            <section id="process" class="sec">
+                <p class="tag">#process</p>
+                <div class="frame steps-panel">
+                    <div class="pstep">
+                        <p class="pnum">8</p>
+                        <p class="ptitle">In-home contextual visits</p>
+                        <p class="pdesc">Uncover everyday consumer behaviors and unmet needs.</p>
+                    </div>
+                    <div class="pstep">
+                        <p class="pnum">2</p>
+                        <p class="ptitle">Rounds of on-site sessions</p>
+                        <p class="pdesc">Validate assumptions and explore consumer preferences and tradeoffs.</p>
+                    </div>
+                    <div class="pstep">
+                        <p class="pnum">3</p>
+                        <p class="ptitle">Rounds of design reviews</p>
+                        <p class="pdesc">Refine design directions and assess technical feasibility.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empathize: in-home contextual visits -->
+            <section id="empathize" class="sec">
+                <p class="tag">#empathize</p>
+                <h2 class="h">How do consumers currently experience air care at home?</h2>
+                <p class="body">
+                    Through 8 in-home contextual visits, we observed how consumers interact with air care products within the context of their everyday lives. Being in their
+                    homes allowed us to understand how physical spaces, household dynamics, and existing routines shape their behaviors, uncovering unspoken needs,
+                    workarounds, and points of friction that may not surface through interviews alone.
+                </p>
+            </section>
+
+            <!-- Define: profiles, journey maps, JTBD and HMW -->
+            <section id="define" class="sec">
+                <p class="tag">#define</p>
+                <h2 class="h">Defining the problem worth solving through consumer behaviors.</h2>
+                <p class="body">
+                    To validate our assumptions and prioritize design directions, we conducted two rounds of structured on-site sessions using a variety of research methods,
+                    including card sorting, preference ranking, and speeded fit exercises across 12 prototype concepts. We focused on three main objectives:
+                </p>
+                <div class="goals">
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Benchmarking</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <line class="base" x1="0" y1="92" x2="200" y2="92" />
+                                <rect class="bar" x="22" y="140" width="22" height="60" />
+                                <rect class="bar" x="52" y="118" width="22" height="82" />
+                                <rect class="bar" x="82" y="128" width="22" height="72" />
+                                <rect class="bar hi" x="112" y="92" width="22" height="108" />
+                                <rect class="bar" x="142" y="150" width="22" height="50" />
+                                <rect class="bar" x="172" y="134" width="22" height="66" />
+                            </svg>
+                        </div>
+                        <p class="goal-t">Establish a consumer-defined standard of excellence.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Prioritization</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <polygon class="fulcrum" points="102,148 82,184 122,184" />
+                                <line class="beam" x1="20" y1="124" x2="184" y2="164" />
+                                <circle class="light" cx="45.8" cy="113.8" r="16" />
+                                <circle class="heavy" cx="165.1" cy="128" r="30" />
+                            </svg>
+                        </div>
+                        <p class="goal-t">Identify valued attributes and acceptable tradeoffs.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Validation</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <g class="ib" transform="translate(100 112) scale(0.85) translate(-100 -112)">
+                                    <path class="ray" d="M100,46 V36 M64,62 L57,55 M136,62 L143,55 M150,98 H160" />
+                                    <path class="glass" d="M84,150 V140 C84,132 60,122 60,98 A40,40 0 1 1 140,98 C140,122 116,132 116,140 V150" />
+                                    <rect class="cap" x="80" y="150" width="40" height="11" rx="5.5" />
+                                    <rect class="cap" x="87" y="165" width="26" height="11" rx="5.5" />
+                                    <path class="glass" d="M89,88 C89,75 111,75 111,88 C111,98 100,99 100,109" />
+                                    <circle class="qd" cx="100" cy="121" r="3.4" />
+                                    <circle class="no" cx="62" cy="114" r="14" />
+                                    <path class="no-x" d="M57,109 L67,119 M67,109 L57,119" />
+                                    <circle class="yes" cx="138" cy="128" r="14" />
+                                    <path class="yes-v" d="M132,128 L136.5,132.5 L144.5,123.5" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="goal-t">Test assumptions from in-home visits and ensure designs address actual consumer needs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stakeholder alignment: mid-point check-in with P&G -->
+            <section id="alignment" class="sec">
+                <p class="tag">#stakeholder-alignment</p>
+                <h2 class="h">Building a shared point of view with P&amp;G stakeholders.</h2>
+                <p class="body">
+                    At the midpoint, we presented to P&amp;G stakeholders, distilling complex research into a cohesive visual narrative that connected consumer needs, key
+                    insights, and emerging opportunities and aligned everyone on priorities for concept development.
+                </p>
+                <figure class="frame ov-photo">
+                    <img src="/images/pg/overview-pitch.jpg" width="1448" height="1086" loading="lazy" alt="Sophia presenting the team's research map to a room of listeners." />
+                </figure>
+            </section>
+
+            <!-- Iterate -->
+            <section id="iterate" class="sec">
+                <p class="tag">#iterate</p>
+                <h2 class="h">Turning requirements into testable concepts.</h2>
+                <p class="body">
+                    Grounded in research-derived user requirements, we iterated across sketches, 3D renders, and physical models to explore design possibilities, evaluate
+                    feasibility, and refine concepts to meet functional, usability, and emotional requirements.
+                </p>
+                <figure class="frame ov-photo">
+                    <img class="board" src="/images/pg/iterations-board.jpg?v=4" width="2000" height="514" loading="lazy" alt="A wall of sketches, renders and physical prototypes from our iterations, annotated with consumer feedback." />
+                </figure>
+                <p class="body">
+                    Rather than testing each prototype as a complete solution, we intentionally explored different design variables across three areas:
+                </p>
+                <div class="goals areas">
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Size &amp; Proportions</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect class="light" x="38" y="70" width="124" height="104" rx="8" />
+                                <rect class="bar" x="38" y="104" width="86" height="70" rx="8" />
+                                <rect class="heavy" x="38" y="134" width="48" height="40" rx="8" />
+                            </svg>
+                        </div>
+                        <p class="area-t">Variations in physical dimensions and proportions.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Silhouette &amp; Form</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <circle class="light" cx="52" cy="122" r="26" />
+                                <path class="heavy" d="M100,92 L128,148 H72 Z" stroke-linejoin="round" />
+                                <rect class="bar" x="124" y="96" width="52" height="52" rx="10" />
+                            </svg>
+                        </div>
+                        <p class="area-t">Exploration of distinct shapes and visual profiles.</p>
+                    </div>
+                    <div class="goal">
+                        <div class="panel goal-art">
+                            <p class="goal-label">Interaction Mechanism</p>
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <g transform="translate(4 12)">
+                                <path class="heavy" d="M104.8,96.4 L107.3,98.5 L116.7,92.4 L122.6,99.9 L114.3,107.6 L115.8,110.5 L116.9,113.6 L128.1,113.0 L129.5,122.4 L118.5,125.0 L118.2,128.2 L117.7,131.4 L127.7,136.5 L124.2,145.4 L113.4,142.1 L111.6,144.8 L109.5,147.3 L115.6,156.7 L108.1,162.6 L100.4,154.3 L97.5,155.8 L94.4,156.9 L95.0,168.1 L85.6,169.5 L83.0,158.5 L79.8,158.2 L76.6,157.7 L71.5,167.7 L62.6,164.2 L65.9,153.4 L63.2,151.6 L60.7,149.5 L51.3,155.6 L45.4,148.1 L53.7,140.4 L52.2,137.5 L51.1,134.4 L39.9,135.0 L38.5,125.6 L49.5,123.0 L49.8,119.8 L50.3,116.6 L40.3,111.5 L43.8,102.6 L54.6,105.9 L56.4,103.2 L58.5,100.7 L52.4,91.3 L59.9,85.4 L67.6,93.7 L70.5,92.2 L73.6,91.1 L73.0,79.9 L82.4,78.5 L85.0,89.5 L88.2,89.8 L91.4,90.3 L96.5,80.3 L105.4,83.8 L102.1,94.6 Z" />
+                                <circle class="hole" cx="84" cy="124" r="11" />
+                                <path class="bar" d="M119.9,96.0 L118.2,93.5 L107.3,96.3 L104.6,86.6 L115.4,83.4 L115.5,80.4 L116.1,77.4 L106.4,71.7 L111.4,62.9 L121.3,68.3 L123.5,66.3 L126.0,64.6 L123.2,53.7 L132.9,51.0 L136.1,61.8 L139.1,61.9 L142.1,62.5 L147.8,52.8 L156.6,57.8 L151.2,67.7 L153.2,69.9 L154.9,72.4 L165.8,69.6 L168.5,79.3 L157.7,82.5 L157.5,85.5 L157.0,88.5 L166.7,94.2 L161.7,103.0 L151.8,97.6 L149.6,99.6 L147.1,101.3 L149.9,112.2 L140.2,114.9 L136.9,104.1 L134.0,104.0 L131.0,103.4 L125.3,113.1 L116.5,108.1 L121.9,98.2 Z" />
+                                <circle class="hole" cx="136.5" cy="83.0" r="7" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="area-t">Alternative ways of activating and operating the product.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final solution -->
+            <section id="final-solution" class="sec">
+                <p class="tag">#final-solution</p>
+                <h2 class="h">[Final solution headline]</h2>
+                <p class="body">[One or two sentences: the final concept and how it answers what consumers need.]</p>
+                <div class="panel ph"><p>[Visual: final solution]</p></div>
+            </section>
+
+            <!-- Reflection: laid out like the outcomes -->
+            <section id="reflection" class="sec">
+                <p class="tag">#reflection</p>
+                <div class="outs-row two">
+                    {
+                        reflections.map((r) => (
+                            <div>
+                                <p class="ov">{r.h}</p>
+                                <p class="ot">{r.p}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+        </div>
+    </main>
+</Base>
+
+<style>
+    /* layout and type follow the SMN case study */
+    main.case .content {
+        gap: 3.3333rem;
+        padding-top: 1.6667rem;
+        padding-bottom: 1.6667rem;
+    }
+    main.case .content.first {
+        padding-top: 6rem;
+        padding-bottom: 7.5rem;
+    }
+    main.case .sec {
+        gap: 0.8333rem;
+    }
+    main.case .sec > .tag + .h,
+    main.case .sec > .h + .body {
+        margin-top: 0.2083rem;
+    }
+    main.case .h.cont {
+        margin-top: 1.25rem;
+    }
+    main.case .info dt {
+        font: 500 15px/1.4 var(--para);
+        color: var(--label);
+    }
+    main.case .info dd {
+        font: 400 15px/1.4 var(--para);
+        color: var(--ink);
+    }
+    .ov-photo {
+        margin: 0.4167rem 0 0;
+    }
+    .ov-photo img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: center 45%;
+    }
+    .ov-photo img.board {
+        aspect-ratio: auto;
+        background: #fff;
+    }
+    /* define: three research goals */
+    .goals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 0.4167rem;
+    }
+    .goal-art {
+        aspect-ratio: 1;
+        margin-bottom: 0.875rem;
+    }
+    .goal-art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .goal-label {
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4375rem;
+        font: 500 13px/1 var(--sans);
+        color: var(--ink);
+    }
+    .area-t {
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .areas {
+        --pg: var(--accent);
+    }
+    .hole {
+        fill: #f4f3ef;
+    }
+    .goal-t {
+        font: 400 15px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .goals {
+        --pg: var(--accent);
+    }
+    .base {
+        stroke: var(--pg);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+    }
+    .bar {
+        fill: #d9d6ce;
+    }
+    .bar.hi {
+        fill: var(--pg);
+    }
+    .beam {
+        stroke: #c9c5bb;
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .fulcrum {
+        fill: #d9d6ce;
+        stroke: #d9d6ce;
+        stroke-width: 6;
+        stroke-linejoin: round;
+    }
+    .light {
+        fill: #dbe1fb;
+    }
+    .heavy {
+        fill: var(--pg);
+    }
+    .ib path,
+    .ib rect,
+    .ib circle {
+        stroke-width: 4.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .ray {
+        fill: none;
+        stroke: #c9c5bb;
+    }
+    .glass {
+        fill: none;
+        stroke: var(--pg);
+    }
+    .cap {
+        fill: none;
+        stroke: #c9c5bb;
+    }
+    .ib .qd {
+        fill: var(--pg);
+        stroke: none;
+    }
+    .no {
+        fill: #fefefe;
+        stroke: #c9c5bb;
+    }
+    .no-x {
+        fill: none;
+        stroke: #b3afa5;
+    }
+    .yes {
+        fill: var(--pg);
+        stroke: var(--pg);
+    }
+    .yes-v {
+        fill: none;
+        stroke: #fff;
+    }
+    .ov-photo.small {
+        width: 66%;
+        align-self: center;
+    }
+    @media (max-width: 809.98px) {
+        .ov-photo.small {
+            width: 100%;
+        }
+    }
+    .nda {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--white);
+        font: 400 14px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .lock {
+        flex-shrink: 0;
+        width: 14px;
+        height: 14px;
+        margin-top: 0.1875rem;
+        fill: none;
+        stroke: var(--label);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+    }
+    .role-label {
+        color: var(--ink);
+        font-weight: 500;
+        margin-right: 0.375rem;
+    }
+
+    /* P&G hero image */
+    .hero .pg-window {
+        width: 40rem;
+        max-width: 84%;
+        height: 22rem;
+        display: block;
+    }
+    .hero .pg-hero-img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* outcomes and reflection rows */
+    .outs-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    .outs-row.two {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ov {
+        font: 500 0.9375rem/1.3 var(--sans);
+        color: var(--ink);
+    }
+    .ot {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+
+    /* process: three rounds in one framed strip */
+    .steps-panel {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--white);
+    }
+    .pstep {
+        padding: 1.25rem 1.375rem 1.375rem;
+    }
+    .pstep + .pstep {
+        border-left: 1px solid var(--border);
+    }
+    .pnum {
+        font: 500 2rem/1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--accent);
+    }
+    .ptitle {
+        margin-top: 0.875rem;
+        font: 500 15px/1.4 var(--sans);
+        color: var(--ink);
+    }
+    .pdesc {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+    @media (max-width: 809.98px) {
+        .steps-panel {
+            grid-template-columns: 1fr;
+        }
+        .pstep + .pstep {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+        }
+    }
+
+    /* placeholder visuals */
+    .panel.ph {
+        display: grid;
+        place-items: center;
+        min-height: 16rem;
+        border-style: dashed;
+    }
+    .panel.ph.tall {
+        min-height: 26rem;
+    }
+    .ph p,
+    .ins p {
+        position: relative;
+        z-index: 1;
+        font: 400 14px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .sol {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+    .sol-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .sol-steps h3 {
+        font: 500 1.0625rem/1.3 var(--serif);
+        color: var(--ink);
+        margin-bottom: 0.25rem;
+    }
+    .insights-ph {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        padding: 0.875rem;
+    }
+    .ins {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        padding: 0.375rem 0.375rem 0.875rem;
+        background: var(--white);
+        border-radius: 4px;
+    }
+    .ins-img {
+        aspect-ratio: 2.5;
+        border-radius: 4px;
+        background: #f0f0f0;
+    }
+    .ins p {
+        padding: 0 0.5rem;
+        color: var(--ink);
+    }
+    @media (max-width: 809.98px) {
+        .goals,
+        .outs-row,
+        .outs-row.two,
+        .insights-ph,
+        .sol {
+            grid-template-columns: 1fr;
+        }
+        .hero .pg-window {
+            max-width: 88%;
+            height: 13.125rem;
+        }
+    }
+</style>

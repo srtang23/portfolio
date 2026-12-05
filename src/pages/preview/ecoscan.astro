@@ -9,8 +9,9 @@ import "../../styles/case.css"
 
 const sections = [
     { id: "overview", label: "Overview" },
+    { id: "approach", label: "Approach" },
+    { id: "problem", label: "Problem" },
     { id: "process", label: "Process" },
-    { id: "research", label: "Research" },
     { id: "design-system", label: "Design system" },
     { id: "solution", label: "Solution" },
     { id: "reflection", label: "Reflection" },
@@ -49,15 +50,6 @@ const features = [
         ph: "[Visual: scan and product detail screens]",
     },
 ]
-
-// overview visual: many scattered values (dots) narrowing to one answer
-const dots = Array.from({ length: 64 }, (_, i) => {
-    const rnd = (k: number) => {
-        const v = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453
-        return v - Math.floor(v)
-    }
-    return { x: 20 + rnd(1) * 250, y: 14 + rnd(2) * 132, r: 2.4 + rnd(3) * 2.8 }
-})
 
 const reflections = [
     { h: "[Reflection headline]", p: "[One or two sentences on what you learned designing in a 10-hour sprint.]" },
@@ -104,46 +96,23 @@ const reflections = [
                     WINFO Hackathon, our team of four designed EcoScan, a mobile concept that lets shoppers scan a product, understand its claims, and compare options against
                     their own priorities.
                 </p>
-                <div class="panel brief">
-                    <div class="bcol">
-                        <p class="goal-label">The brief</p>
-                        <p class="bq">Infinite possibilities, infinite solutions.</p>
-                    </div>
-                    <div class="bcol">
-                        <p class="goal-label">Our interpretation</p>
-                        <p class="bq">Sustainability means something different to everyone. EcoScan turns infinite personal values into one right answer at the shelf: <em>yours.</em></p>
-                    </div>
-                    <svg class="bviz" viewBox="0 0 600 160" aria-hidden="true">
-                        {dots.map((d) => <line class="bl" x1={d.x} y1={d.y} x2="452" y2="80" />)}
-                        {dots.map((d) => <circle class="bd" cx={d.x} cy={d.y} r={d.r} />)}
-                        <circle class="bring" cx="452" cy="80" r="22" />
-                        <circle class="bme" cx="452" cy="80" r="11" />
-                    </svg>
+                <div class="frame brief">
+                    <p class="blabel">The brief</p>
+                    <p class="bq">Infinite possibilities, infinite solutions.</p>
                 </div>
             </section>
 
-            <section id="process" class="sec">
-                <p class="tag">#process</p>
-                <div class="frame steps-panel">
-                    {
-                        steps.map((s) => (
-                            <div class="pstep">
-                                <p class="pnum">{s.n}</p>
-                                <p class="ptitle">{s.t}</p>
-                                <p class="pdesc">{s.d}</p>
-                            </div>
-                        ))
-                    }
-                </div>
+
+            <section id="approach" class="sec">
+                <p class="tag">#approach</p>
+                <h2 class="h">Where can small individual decisions create a larger collective impact?</h2>
+                <p class="body">We turned our attention to everyday grocery shopping, where frequent purchasing decisions collectively influence our food systems and environment.</p>
             </section>
 
-            <section id="research" class="sec">
-                <p class="tag">#research</p>
-                <h2 class="h">Why is it so hard to shop sustainably at the shelf?</h2>
-                <p class="body">
-                    We looked at the information shoppers struggle with in the aisle: organic standards, “natural” claims, water use, carbon footprint, feed quality, local
-                    sourcing, and animal welfare. Three challenges stood out:
-                </p>
+            <section id="problem" class="sec">
+                <p class="tag">#problem</p>
+                <h2 class="h">Making sustainable choices isn’t always straightforward.</h2>
+                <p class="body">Consumers face competing priorities, confusing product labels, and limited transparency about where their food comes from.</p>
                 <div class="goals">
                     <div class="goal">
                         <div class="panel goal-art">
@@ -193,6 +162,21 @@ const reflections = [
                     </div>
                 </div>
                 <p class="callout"><span class="role-label">Opportunity</span>Simplify the information without assuming every shopper has the same priorities.</p>
+            </section>
+
+            <section id="process" class="sec">
+                <p class="tag">#process</p>
+                <div class="frame steps-panel">
+                    {
+                        steps.map((s) => (
+                            <div class="pstep">
+                                <p class="pnum">{s.n}</p>
+                                <p class="ptitle">{s.t}</p>
+                                <p class="pdesc">{s.d}</p>
+                            </div>
+                        ))
+                    }
+                </div>
             </section>
 
             <section id="design-system" class="sec">
@@ -358,52 +342,33 @@ const reflections = [
         margin-right: 0.5rem;
     }
 
-    /* overview: the brief and how we read it */
+    /* overview: the brief on a WINFO-inspired gradient */
     .brief {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-        gap: 2rem 3rem;
-        padding: 2rem 2rem 1.5rem;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        aspect-ratio: 16 / 7;
         margin-top: 0.4167rem;
+        padding: 2rem;
+        text-align: center;
+        overflow: hidden;
+        background:
+            radial-gradient(60% 90% at 15% 20%, rgba(255, 255, 255, 0.28), transparent 70%),
+            linear-gradient(100deg, #e9a3a6 0%, #c9a2c6 35%, #a89bd6 62%, #7fa3dc 100%);
     }
-    .bcol {
-        position: static;
-        z-index: 1;
+    .blabel {
+        font: 500 13px/1 var(--sans);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
     }
-    .brief .goal-label {
-        position: static;
-        margin-bottom: 0.875rem;
-        color: var(--label);
-    }
-    .bq {
-        position: relative;
-        z-index: 1;
-        font: 400 1.25rem/1.4 var(--serif);
-        color: var(--ink);
-    }
-    .bq em {
-        color: var(--accent);
-    }
-    .bviz {
-        grid-column: 1 / -1;
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        height: auto;
-    }
-    .bl {
-        stroke: #d9d6ce;
-        stroke-width: 0.6;
-    }
-    .bd {
-        fill: #c9c5bb;
-    }
-    .bring {
-        fill: #dbe1fb;
-    }
-    .bme {
-        fill: var(--accent);
+    .brief .bq {
+        max-width: 22ch;
+        font: 400 clamp(1.75rem, 4vw, 3rem)/1.15 var(--serif);
+        color: #fff;
     }
 
     /* research: challenge cards, like the P&G goal cards */
@@ -559,7 +524,6 @@ const reflections = [
         .outs-row,
         .outs-row.two,
         .goals,
-        .brief,
         .ds {
             grid-template-columns: 1fr;
         }

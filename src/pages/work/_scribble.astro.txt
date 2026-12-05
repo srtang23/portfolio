@@ -91,7 +91,7 @@ const info = [
             <!-- Problem -->
             <section id="problem" class="sec">
                 <p class="tag">#problem</p>
-                <h2 class="h">Today’s planning tools assume you already know what to do.</h2>
+                <h2 class="h">There is a gap between intrusive or excessive thoughts, including imagining doing something, and actually acting on them.</h2>
                 <p class="body">
                     People often have goals they want to achieve, whether it’s starting a personal project, preparing for a career change, or simply getting their lives
                     organized. Yet these goals rarely begin as clear, actionable tasks. They start as scattered thoughts, vague intentions, and ideas that haven’t fully taken

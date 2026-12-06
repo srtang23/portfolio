@@ -1,0 +1,610 @@
+---
+// Style guide: the portfolio's real tokens and components, laid out on one page (noindex).
+// Values are copied from global.css, case.css, Nav/CaseNav and the case study pages.
+import Base from "../../layouts/Base.astro"
+
+const type = [
+    { name: "Hero title", spec: "Newsreader 500 · 68px / 1.25 · −2%", cls: "t-hero", text: "Case study" },
+    { name: "Statement", spec: "Public Sans 400 · 38px / 1.2 · −3.5%", cls: "t-statement", text: "Designing with <b>care</b>" },
+    { name: "Headline", spec: "Newsreader 500 · 19px / 1.3 · −1%", cls: "t-h", text: "What can we create when the possibilities are infinite?" },
+    { name: "Info label", spec: "Newsreader 500 · 19px / 1.2", cls: "t-dt", text: "Timeline" },
+    { name: "Card title", spec: "Public Sans 400 · 17px / 1.35", cls: "t-name", text: "EcoScan — Food Transparency App" },
+    { name: "Body", spec: "Public Sans 400 · 15px / 1.6", cls: "t-body", text: "Shoppers want to buy sustainably, but packaging leans on broad claims." },
+    { name: "Subhead", spec: "Public Sans 500 · 15px / 1.3", cls: "t-ov", text: "Prototype with a purpose." },
+    { name: "Caption", spec: "Public Sans 400 · 14px / 1.5", cls: "t-ot", text: "Supporting text under a subhead." },
+    { name: "Card label", spec: "Public Sans 500 · 13px / 1", cls: "t-cl", text: "Benchmarking" },
+    { name: "Section tag", spec: "Public Sans 400 · 15px · +1%", cls: "t-tag", text: "#overview" },
+]
+
+const colors = [
+    { n: "accent", v: "#5C7AF2", note: "Links, numbers, highlights" },
+    { n: "accent.tint", v: "#DBE1FB", note: "Soft fills" },
+    { n: "ink", v: "#3A3A3A", note: "Headlines, primary text" },
+    { n: "body", v: "#666666", note: "Paragraphs" },
+    { n: "label", v: "#8A8A8A", note: "Tags, captions, labels" },
+    { n: "statement.grey", v: "#A8A8A8", note: "Home statement" },
+    { n: "warm.grey", v: "#C9C5BB", note: "Illustration lines" },
+    { n: "warm.grey.light", v: "#D9D6CE", note: "Illustration fills" },
+    { n: "border", v: "#DEDAD0", note: "Every frame and divider" },
+    { n: "paper", v: "#FEFEFE", note: "Page, under the grain" },
+]
+
+const spacing = [
+    { n: "Between sections", v: "64px" },
+    { n: "Tag → headline → body", v: "~20px" },
+    { n: "Between blocks", v: "16px" },
+    { n: "Card grid gap", v: "16px" },
+    { n: "Text columns gap", v: "32px" },
+    { n: "Card label inset", v: "14px" },
+    { n: "Corner radius", v: "4px" },
+]
+---
+
+<Base nav="case" noindex title="Style guide — Sophia Tang" description="Typography, colour and components used across the portfolio.">
+    <main class="sg">
+        <header class="sg-head">
+            <p class="tag">#style-guide</p>
+            <h1>Style guide</h1>
+            <p class="body">The type, colour and components used across this portfolio.</p>
+        </header>
+
+        <div class="cols">
+            <!-- 1: foundations -->
+            <section class="col">
+                <h2 class="ch">Styles</h2>
+
+                <p class="lbl">Typography</p>
+                <div class="type">
+                    {
+                        type.map((t) => (
+                            <div class="trow">
+                                <p class:list={["sample", t.cls]} set:html={t.text} />
+                                <p class="spec">
+                                    {t.name} · {t.spec}
+                                </p>
+                            </div>
+                        ))
+                    }
+                </div>
+
+                <p class="lbl">Colours</p>
+                <div class="swatches">
+                    {
+                        colors.map((c) => (
+                            <div class="sw">
+                                <span class="chip" style={`background:${c.v}`} />
+                                <div>
+                                    <p class="sw-n">{c.n}</p>
+                                    <p class="sw-v">
+                                        {c.v} · {c.note}
+                                    </p>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- 2: navigation and text links -->
+            <section class="col">
+                <h2 class="ch">Navigation</h2>
+
+                <p class="lbl">Top nav (on dark hero)</p>
+                <div class="dark-bar">
+                    <img src="/images/logo.svg" alt="" width="30" height="24" />
+                    <span class="nl">Work</span>
+                    <span class="nl on">About</span>
+                    <span class="nl right">Resume</span>
+                </div>
+                <div class="states">
+                    <span>Rest · 75% white</span><span>Hover · 100%</span>
+                </div>
+
+                <p class="lbl">Case study side nav</p>
+                <div class="side">
+                    <span class="sn back">Back</span>
+                    <span class="sn gap"></span>
+                    <span class="sn">Overview</span>
+                    <span class="sn active">Approach</span>
+                    <span class="sn">Problem</span>
+                    <span class="sn hover">Solution</span>
+                </div>
+                <div class="states">
+                    <span>Default · ink 35%</span><span>Current · ink</span><span>Hover · ink 25%</span>
+                </div>
+
+                <p class="lbl">Section tag</p>
+                <p class="tag">#reflection</p>
+
+                <p class="lbl">Project card caption</p>
+                <div class="caprow">
+                    <p class="t-name">EcoScan <span class="dash">— Food Transparency App</span></p>
+                    <p class="year">2024</p>
+                </div>
+
+                <p class="lbl">Logo</p>
+                <div class="logo-row">
+                    <img src="/images/logo.svg" alt="Sophia Tang logo" width="60" height="48" />
+                    <p class="spec">Spins 360° on hover, spring easing</p>
+                </div>
+
+                <p class="lbl">Spacing</p>
+                <div class="spacing">
+                    {
+                        spacing.map((s) => (
+                            <div class="sp">
+                                <span>{s.n}</span>
+                                <span class="sp-v">{s.v}</span>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <!-- 3: case study components -->
+            <section class="col">
+                <h2 class="ch">Components</h2>
+
+                <p class="lbl">Project info</p>
+                <dl class="info">
+                    <div><dt>Team</dt><dd>4 Designers</dd></div>
+                    <div><dt>Timeline</dt><dd>Jan 2024<br />(10 hours)</dd></div>
+                </dl>
+
+                <p class="lbl">Callout</p>
+                <p class="callout">
+                    <svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg>
+                    <span>Due to NDA restrictions, images have been intentionally blurred.</span>
+                </p>
+
+                <p class="lbl">Number strip</p>
+                <div class="frame strip">
+                    <div class="ps"><p class="pnum">8</p><p class="t-ov">In-home visits</p><p class="t-ot">Uncover everyday behaviors.</p></div>
+                    <div class="ps"><p class="pnum">3</p><p class="t-ov">Design reviews</p><p class="t-ot">Refine directions.</p></div>
+                </div>
+
+                <p class="lbl">Takeaway pair</p>
+                <div class="pair">
+                    <div><p class="t-ov">Define the MVP early.</p><p class="t-ot">Keep the focus on the core problem.</p></div>
+                    <div><p class="t-ov">Prototype with a purpose.</p><p class="t-ot">Know what each prototype tests.</p></div>
+                </div>
+
+                <p class="lbl">Frame</p>
+                <div class="frame frame-demo"><p class="spec">1px #DEDAD0 hairline · 4px radius · white</p></div>
+
+                <p class="lbl">Placeholder</p>
+                <div class="ph"><p class="spec">[Visual: dashed placeholder]</p></div>
+            </section>
+
+            <!-- 4: visuals and media -->
+            <section class="col">
+                <h2 class="ch">Visuals</h2>
+
+                <p class="lbl">Illustrated card</p>
+                <div class="gcard">
+                    <div class="grid-panel">
+                        <p class="t-cl">Information gaps</p>
+                        <svg viewBox="0 0 200 200" aria-hidden="true">
+                            <rect x="50" y="56" width="46" height="40" rx="5" fill="#d9d6ce"></rect>
+                            <rect x="104" y="56" width="46" height="40" rx="5" fill="none" stroke="#5c7af2" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+                            <rect x="50" y="104" width="46" height="40" rx="5" fill="none" stroke="#5c7af2" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+                            <rect x="104" y="104" width="46" height="40" rx="5" fill="#5c7af2"></rect>
+                        </svg>
+                    </div>
+                    <p class="t-body">Grid paper, label top-left, abstract art in accent + warm greys. Copy sits below.</p>
+                </div>
+
+                <p class="lbl">Statement panel</p>
+                <div class="frame statement-panel">
+                    <p class="sp-l">The brief</p>
+                    <p class="sp-q">Infinite possibilities, infinite solutions.</p>
+                </div>
+
+                <p class="lbl">Project card (hover)</p>
+                <div class="frame pcard">
+                    <img src="/images/card-pg.jpg" alt="" width="1800" height="1200" loading="lazy" />
+                    <div class="pcap"><span>Procter &amp; Gamble — Air Care Innovation</span><span>2026</span></div>
+                </div>
+
+                <p class="lbl">Texture</p>
+                <p class="t-ot">Paper grain over the whole page (multiply), so photos and cards share the same texture. Grid paper inside visual panels.</p>
+            </section>
+        </div>
+    </main>
+</Base>
+
+<style>
+    .sg {
+        padding: 8rem var(--gutter) 7.5rem;
+    }
+    .sg-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 4rem;
+    }
+    .sg-head h1 {
+        margin: 0;
+        font: 500 2.75rem/1.1 var(--serif);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+    }
+    .cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        align-items: start;
+    }
+    .col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+    .ch {
+        margin: 0 0 0.25rem;
+        padding-bottom: 0.875rem;
+        border-bottom: 1px solid var(--border);
+        font: 500 1.1875rem/1.3 var(--serif);
+        color: var(--ink);
+    }
+    .lbl {
+        margin: 2rem 0 0.875rem;
+        font: 500 11px/1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--label);
+    }
+    .spec {
+        font: 400 12px/1.4 var(--sans);
+        color: var(--label);
+    }
+
+    /* type samples */
+    .type {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .trow {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .sample {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .t-hero {
+        font: 500 2.5rem/1.1 var(--serif);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+    }
+    .t-statement {
+        font: 400 1.75rem/1.2 var(--sans);
+        letter-spacing: -0.035em;
+        color: #a8a8a8;
+    }
+    .t-statement :global(b) {
+        font-weight: inherit;
+        color: var(--ink);
+    }
+    .t-h {
+        font: 500 1.1875rem/1.3 var(--serif);
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+    .t-dt {
+        font: 500 1.1875rem/1.2 var(--serif);
+        color: var(--body);
+    }
+    .t-name {
+        font: 400 1.0625rem/1.35 var(--sans);
+        letter-spacing: -0.015em;
+        color: var(--ink);
+    }
+    .t-body {
+        font: 400 15px/1.6 var(--sans);
+        color: var(--body);
+    }
+    .t-ov {
+        font: 500 0.9375rem/1.3 var(--sans);
+        color: var(--ink);
+    }
+    .t-ot {
+        margin-top: 0.25rem;
+        font: 400 14px/1.5 var(--sans);
+        color: var(--label);
+    }
+    .t-cl {
+        font: 500 13px/1 var(--sans);
+        color: var(--ink);
+    }
+    .t-tag {
+        font: 400 15px/1.4 var(--sans);
+        letter-spacing: 0.01em;
+        color: var(--label);
+    }
+
+    /* colours */
+    .swatches {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+    }
+    .sw {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .chip {
+        flex: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .sw-n {
+        font: 500 14px/1.3 var(--sans);
+        color: var(--ink);
+    }
+    .sw-v {
+        font: 400 12px/1.4 var(--sans);
+        color: var(--label);
+    }
+
+    /* navigation */
+    .dark-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.75rem 0.875rem;
+        border-radius: 4px;
+        background: #4a4f52;
+        white-space: nowrap;
+        font: 400 14px/1.4 var(--sans);
+        letter-spacing: 0.01em;
+    }
+    .dark-bar img {
+        width: 1.5rem;
+        height: auto;
+    }
+    .nl {
+        color: #fff;
+        opacity: 0.75;
+    }
+    .nl.on {
+        opacity: 1;
+    }
+    .nl.right {
+        margin-left: auto;
+    }
+    .states {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin-top: 0.5rem;
+        font: 400 12px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .side {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3125rem;
+        font: 400 15px/1.4 var(--sans);
+        letter-spacing: 0.01em;
+    }
+    .sn {
+        color: rgba(17, 17, 17, 0.35);
+    }
+    .sn.gap {
+        height: 1rem;
+    }
+    .sn.back,
+    .sn.active {
+        color: var(--ink);
+    }
+    .sn.hover {
+        color: rgba(17, 17, 17, 0.25);
+    }
+    .caprow {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+    }
+    .dash,
+    .year {
+        color: var(--label);
+    }
+    .year {
+        font: 400 0.9375rem/1.35 var(--sans);
+    }
+    .logo-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .logo-row img {
+        width: 2.5rem;
+        height: auto;
+    }
+    .spacing {
+        display: flex;
+        flex-direction: column;
+    }
+    .sp {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+        font: 400 14px/1.4 var(--sans);
+        color: var(--body);
+    }
+    .sp-v {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* components */
+    .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 0;
+    }
+    .info dt {
+        font: 500 15px/1.4 var(--sans);
+        color: var(--label);
+    }
+    .info dd {
+        margin: 0.375rem 0 0;
+        font: 400 15px/1.4 var(--sans);
+        color: var(--ink);
+    }
+    .callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--white);
+        font: 400 14px/1.5 var(--sans);
+        color: var(--body);
+    }
+    .lock {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        margin-top: 0.1875rem;
+        fill: none;
+        stroke: var(--label);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+    }
+    .strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--white);
+    }
+    .ps {
+        padding: 1rem 1.125rem 1.125rem;
+    }
+    .ps + .ps {
+        border-left: 1px solid var(--border);
+    }
+    .pnum {
+        margin-bottom: 0.75rem;
+        font: 500 2rem/1 var(--sans);
+        letter-spacing: -0.02em;
+        color: var(--accent);
+    }
+    .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+    .frame-demo {
+        display: grid;
+        place-items: center;
+        height: 5rem;
+        background: var(--white);
+    }
+    .ph {
+        display: grid;
+        place-items: center;
+        height: 5rem;
+        border: 1px dashed var(--border);
+        border-radius: 4px;
+        background: url("/images/smn/grid.png") center / cover;
+    }
+
+    /* visuals */
+    .gcard {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+    }
+    .grid-panel {
+        position: relative;
+        aspect-ratio: 1;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: url("/images/smn/grid.png") center / cover;
+    }
+    .grid-panel .t-cl {
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+    }
+    .grid-panel svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .statement-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        aspect-ratio: 16 / 9;
+        padding: 1.25rem;
+        text-align: center;
+        background: linear-gradient(100deg, #e9a3a6 0%, #c9a2c6 35%, #a89bd6 62%, #7fa3dc 100%);
+    }
+    .sp-l {
+        font: 500 11px/1 var(--sans);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+    }
+    .sp-q {
+        font: 400 1.25rem/1.25 var(--serif);
+        color: #fff;
+    }
+    .pcard {
+        aspect-ratio: 3 / 2;
+    }
+    .pcard img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .pcap {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 2rem 0.75rem 0.625rem;
+        background: linear-gradient(to top, rgba(22, 21, 15, 0.42), rgba(22, 21, 15, 0));
+        font: 400 0.75rem/1.3 var(--sans);
+        color: #fff;
+        white-space: nowrap;
+    }
+    .pcap span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 1199.98px) {
+        .cols {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 809.98px) {
+        .sg {
+            padding-top: 6rem;
+        }
+        .cols {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -56,7 +56,7 @@ const spacing = [
                         <p class="aa sans">Aa</p>
                         <div class="txt">
                             <span class="n">Public Sans</span>
-                            <span class="v">Body and UI, 400</span>
+                            <span class="v">Body and UI, 400 / 500</span>
                         </div>
                     </div>
                     <div class="scale">
@@ -250,15 +250,15 @@ const spacing = [
     /* type */
     .type {
         display: grid;
-        grid-template-columns: auto auto;
-        align-items: center;
-        gap: 0.875rem 1.25rem;
+        grid-template-columns: auto;
+        gap: 0.5rem;
     }
     .type .scale {
         grid-column: 1 / -1;
         flex-direction: row;
         align-items: baseline;
-        gap: 1.25rem;
+        gap: 1rem;
+        margin-top: 0.25rem;
     }
     .face {
         white-space: nowrap;
@@ -267,8 +267,8 @@ const spacing = [
         gap: 0.875rem;
     }
     .aa {
-        width: 2.5rem;
-        font-size: 1.875rem;
+        width: 2.25rem;
+        font-size: 1.625rem;
         line-height: 1;
         color: var(--ink);
     }
@@ -340,10 +340,10 @@ const spacing = [
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.25rem;
+        gap: 0.875rem;
     }
     .fav-lg {
-        width: 4rem;
+        width: 2.25rem;
         height: auto;
     }
     .tab {

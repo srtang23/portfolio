@@ -49,26 +49,38 @@ const spacing = [
                         <p class="aa serif">Aa</p>
                         <div class="txt">
                             <span class="n">Newsreader</span>
-                            <span class="v">Headlines · 500</span>
+                            <span class="v">Headlines, 500</span>
                         </div>
                     </div>
                     <div class="face">
                         <p class="aa sans">Aa</p>
                         <div class="txt">
                             <span class="n">Public Sans</span>
-                            <span class="v">Body & UI · 400 / 500</span>
+                            <span class="v">Body and UI, 400</span>
                         </div>
                     </div>
                     <div class="scale">
                         <p class="s-h">Headline 19</p>
-                        <p class="s-b">Body 15 · line height 1.6</p>
+                        <p class="s-b">Body 15</p>
                         <p class="s-l">Label 13</p>
                     </div>
                 </div>
             </div>
 
-            <!-- texture: the grain callout -->
+            <!-- favicon -->
             <div class="card">
+                <p class="label">Favicon</p>
+                <div class="fav">
+                    <img class="fav-lg" src="/images/logo.svg" alt="Sophia Tang favicon" width="64" height="51" />
+                    <div class="tab">
+                        <img src="/images/logo.svg" alt="" width="16" height="13" />
+                        <span>Sophia Tang</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- texture: the grain callout -->
+            <div class="card wide">
                 <p class="label">Texture</p>
                 <div class="tex">
                     <div class="compare">
@@ -94,7 +106,7 @@ const spacing = [
                 <div class="shapes">
                     <div class="sh">
                         <span class="frame-demo"></span>
-                        <span class="txt"><span class="n">Frame</span><span class="v">1px #DEDAD0 · 4px radius</span></span>
+                        <span class="txt"><span class="n">Frame</span><span class="v">1px #DEDAD0, 4px radius</span></span>
                     </div>
                     <div class="sh">
                         <span class="grid-demo"></span>
@@ -108,15 +120,34 @@ const spacing = [
             </div>
 
             <!-- illustration -->
-            <div class="card">
+            <div class="card wide">
                 <p class="label">Illustration</p>
-                <svg class="ill" viewBox="0 0 200 200" aria-hidden="true">
-                    <rect x="48" y="60" width="46" height="40" rx="5" fill="#d9d6ce"></rect>
-                    <rect x="106" y="60" width="46" height="40" rx="5" fill="none" stroke="#5c7af2" stroke-width="1.5" stroke-dasharray="4 4"></rect>
-                    <rect x="48" y="108" width="46" height="40" rx="5" fill="none" stroke="#c9c5bb" stroke-width="1.5"></rect>
-                    <rect x="106" y="108" width="46" height="40" rx="5" fill="#5c7af2"></rect>
-                </svg>
-                <p class="foot v">Abstract shapes · accent + warm greys only</p>
+                <div class="ills">
+                    <svg class="ill" viewBox="0 0 200 200" aria-hidden="true">
+                        <rect x="48" y="60" width="46" height="40" rx="5" fill="#d9d6ce"></rect>
+                        <rect x="106" y="60" width="46" height="40" rx="5" fill="none" stroke="#5c7af2" stroke-width="2" stroke-dasharray="5 5"></rect>
+                        <rect x="48" y="108" width="46" height="40" rx="5" fill="none" stroke="#5c7af2" stroke-width="2" stroke-dasharray="5 5"></rect>
+                        <rect x="106" y="108" width="46" height="40" rx="5" fill="#5c7af2"></rect>
+                    </svg>
+                    <svg class="ill" viewBox="0 0 200 200" aria-hidden="true">
+                        <line x1="20" y1="92" x2="180" y2="92" stroke="#5c7af2" stroke-dasharray="3 4"></line>
+                        <rect x="34" y="132" width="20" height="58" fill="#d9d6ce"></rect>
+                        <rect x="62" y="114" width="20" height="76" fill="#d9d6ce"></rect>
+                        <rect x="90" y="92" width="20" height="98" fill="#5c7af2"></rect>
+                        <rect x="118" y="124" width="20" height="66" fill="#d9d6ce"></rect>
+                        <rect x="146" y="140" width="20" height="50" fill="#d9d6ce"></rect>
+                    </svg>
+                    <svg class="ill" viewBox="0 0 200 200" aria-hidden="true">
+                        <rect x="48" y="60" width="104" height="6" rx="3" fill="#c9c5bb"></rect>
+                        <rect x="48" y="76" width="90" height="6" rx="3" fill="#c9c5bb"></rect>
+                        <rect x="48" y="92" width="104" height="6" rx="3" fill="#c9c5bb"></rect>
+                        <rect x="48" y="108" width="78" height="6" rx="3" fill="#c9c5bb"></rect>
+                        <rect x="48" y="124" width="96" height="6" rx="3" fill="#c9c5bb"></rect>
+                        <circle cx="124" cy="110" r="24" fill="rgba(219,225,251,0.75)" stroke="#5c7af2" stroke-width="5"></circle>
+                        <path d="M141 127 l17 17" stroke="#5c7af2" stroke-width="7" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <p class="foot v">Abstract shapes in accent and warm greys</p>
             </div>
 
             <!-- spacing -->
@@ -144,19 +175,21 @@ const spacing = [
     }
     .cards {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 12rem;
         gap: 1rem;
-        max-width: 64rem;
-        margin: 0 auto;
     }
     .card {
         position: relative;
-        aspect-ratio: 1;
         display: grid;
         place-items: center;
+        padding: 2.25rem 1rem 1rem;
         border: 1px solid var(--border);
         border-radius: 4px;
         background: url("/images/smn/grid.png") center / cover;
+    }
+    .card.wide {
+        grid-column: span 2;
     }
     .label {
         position: absolute;
@@ -199,7 +232,7 @@ const spacing = [
         padding: 0;
         display: grid;
         grid-template-columns: auto auto;
-        gap: 0.75rem 1.25rem;
+        gap: 0.625rem 1rem;
     }
     .list li {
         display: flex;
@@ -208,27 +241,34 @@ const spacing = [
     }
     .block {
         flex: none;
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.25rem;
+        height: 2.25rem;
         border-radius: 4px;
         box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
     }
 
     /* type */
     .type {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        width: 72%;
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: center;
+        gap: 0.875rem 1.25rem;
+    }
+    .type .scale {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 1.25rem;
     }
     .face {
+        white-space: nowrap;
         display: flex;
         align-items: center;
         gap: 0.875rem;
     }
     .aa {
-        width: 2.75rem;
-        font-size: 2.25rem;
+        width: 2.5rem;
+        font-size: 1.875rem;
         line-height: 1;
         color: var(--ink);
     }
@@ -244,7 +284,7 @@ const spacing = [
         display: flex;
         flex-direction: column;
         gap: 0.375rem;
-        padding-top: 0.875rem;
+        padding-top: 0.75rem;
         border-top: 1px solid var(--border);
     }
     .s-h {
@@ -262,14 +302,15 @@ const spacing = [
 
     /* texture */
     .tex {
-        display: flex;
-        flex-direction: column;
-        gap: 1.125rem;
-        width: 76%;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 2rem;
+        width: 80%;
     }
     .compare {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 6.5rem 6.5rem;
         gap: 0.625rem;
     }
     .half {
@@ -294,6 +335,33 @@ const spacing = [
         gap: 0.25rem;
     }
 
+    /* favicon */
+    .fav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    .fav-lg {
+        width: 4rem;
+        height: auto;
+    }
+    .tab {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.875rem;
+        border: 1px solid var(--border);
+        border-radius: 4px 4px 0 0;
+        background: var(--white);
+        font: 400 12px/1 var(--sans);
+        color: var(--ink);
+    }
+    .tab img {
+        width: 16px;
+        height: auto;
+    }
+
     /* shape */
     .shapes {
         display: flex;
@@ -302,6 +370,7 @@ const spacing = [
         width: 70%;
     }
     .sh {
+        white-space: nowrap;
         display: flex;
         align-items: center;
         gap: 0.75rem;
@@ -325,8 +394,16 @@ const spacing = [
     }
 
     /* illustration */
+    .ills {
+        display: flex;
+        gap: 2.5rem;
+        height: 100%;
+        align-items: center;
+    }
     .ill {
-        width: 70%;
+        flex: none;
+        width: 7rem;
+        height: 7rem;
         height: auto;
     }
     .foot {
@@ -356,13 +433,19 @@ const spacing = [
         border: 1px solid #5c7af2;
     }
 
-    @media (max-width: 1199.98px) {
-        .cards {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
     @media (max-width: 809.98px) {
         .cards {
+            grid-template-columns: 1fr;
+        }
+        .cards {
+            grid-auto-rows: auto;
+        }
+        .card,
+        .card.wide {
+            grid-column: auto;
+            min-height: 16rem;
+        }
+        .tex {
             grid-template-columns: 1fr;
         }
     }
